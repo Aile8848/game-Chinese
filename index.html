@@ -59,10 +59,6 @@ body.hell .notify .fade.r{background:linear-gradient(270deg,#FFE4DD,transparent)
 @media(max-width:640px){ .notify{border-radius:16px} .notify .x{width:26px;height:26px;font-size:13px} }
 .guide-em{font-size:52px;text-align:center;line-height:1.1}
 .guide-hd{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;font-weight:800;margin:8px 0 4px}
-.badapps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
-.badapps span{background:#FFF0EA;border:2px solid #F6CFC2;color:#C9543A;border-radius:14px;padding:6px 12px;font-size:14px;font-weight:700}
-.goodapps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0}
-.goodapps span{background:#EFFAF3;border:2px solid #BFE6CE;color:#3F8F62;border-radius:14px;padding:6px 12px;font-size:14px;font-weight:700}
 .grades{display:flex;gap:9px;flex-wrap:wrap;background:var(--panel);border:2px solid var(--line);padding:10px;border-radius:24px;margin-bottom:14px;align-items:center}
 .gl{font-size:14px;color:var(--ink2);padding:0 6px;font-weight:700}
 .gd{border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;padding:10px 16px;border-radius:18px;transition:.15s;position:relative}
@@ -152,6 +148,65 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 .loadbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD166,var(--brand));transition:width .25s}
 .faillist{margin-top:12px;padding:12px 14px;background:#FFF6EC;border:2px solid var(--line);border-radius:16px;font-size:13px;color:var(--err);line-height:1.9;max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-all}
 .failurl{margin-top:4px;padding:8px 10px;background:#F7F2E8;border-radius:10px;font-size:11px;color:var(--ink2);line-height:1.7;max-height:100px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+/* ★ 5.0 设置/开局选择 */
+.vopt{display:block;background:#FFF9EF;border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;cursor:pointer;transition:.15s}
+.vopt:hover{border-color:var(--brand)}
+.vopt.on{border-color:var(--brand-d);background:#FFEFDA;box-shadow:0 3px 0 #F3C68E}
+.vopt input{width:17px;height:17px;accent-color:var(--brand);vertical-align:-3px;margin-right:8px;cursor:pointer}
+.vopt b{font-size:16px}
+.vopt .d{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6}
+.apirow{display:none;margin-top:4px}
+.apirow.show{display:block}
+.apirow input{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);margin-top:6px}
+.apirow input:focus{outline:none;border-color:var(--brand)}
+.apirow select{margin-top:6px}
+/* ★ 5.0 暗黑模式 */
+body.dark{
+  --bg:#1E1A14; --bg2:#16120D; --panel:#2A241C; --line:#3E3527;
+  --ink:#EFE4D2; --ink2:#A89878; --brand:#FFA63F; --brand-d:#E07E14;
+  --hanzi:#2A241C; --pinyin:#332A1E;
+  --hell:#FF5B45; --hell-bg:#2E1713;
+  --shadow:0 6px 0 #211B13, 0 10px 22px rgba(0,0,0,.45);
+}
+body.dark{background:radial-gradient(1200px 600px at 50% -10%,#262017 0%,var(--bg) 45%,var(--bg2) 100%)}
+body.dark .card.sel{background:#4A3A20;box-shadow:0 0 0 5px rgba(255,166,63,.3),var(--shadow)}
+body.dark .card.hole{border-color:#33291A}
+body.dark .g1tip{background:linear-gradient(180deg,#332A1C,#2A2214);border-color:#5A4728;color:#D4B075}
+body.dark .g1tip b{background:#4A3A20;color:#F0C67E}
+body.dark .notify{border-color:#5A4728;background:linear-gradient(180deg,#332A1C,#2A2214);box-shadow:0 4px 0 #211B13}
+body.dark .notify .it{color:#D4B075}
+body.dark .notify .x{background:#2A241C;color:#C9A55E;border-color:#5A4728}
+body.dark .notify .fade.l{background:linear-gradient(90deg,#332A1C,transparent)}
+body.dark .notify .fade.r{background:linear-gradient(270deg,#2A2214,transparent)}
+body.dark .bar{background:#33291A;border-color:#3E3527}
+body.dark .bar i{background:linear-gradient(90deg,#E07E14,#FFA63F)}
+body.dark .wrongbar{border-color:#4A3A28}
+body.dark .chip{background:#33241C;border-color:#4A3028}
+body.dark .mask{background:rgba(0,0,0,.6)}
+body.dark .modal{border-color:#3E3527}
+body.dark .toast{background:#2A241C;border-color:#4A3028}
+body.dark .toast .th{color:#FF7A5C}
+body.dark .toast .ts{color:#A89878}
+body.dark .witem{background:#262017;border-color:#3E3527}
+body.dark .witem.cleared{background:#1C2A20;border-color:#2E5A40}
+body.dark .vopt{background:#262017;border-color:#3E3527}
+body.dark .vopt.on{background:#3A2E1C;border-color:#E07E14;box-shadow:0 3px 0 #2A2214}
+body.dark .vopt .d{color:#A89878}
+body.dark .apirow input,body.dark .apirow select{background:#1E1A14;color:var(--ink);border-color:#3E3527}
+body.dark .loadbar{background:#33291A;border-color:#3E3527}
+body.dark .loadbar i{background:linear-gradient(90deg,#E07E14,#FFA63F)}
+body.dark .faillist{background:#262017;border-color:#3E3527}
+body.dark .failurl{background:#1E1A14;color:#A89878}
+body.dark .btn.ghost{background:#2A241C;color:#FFA63F;box-shadow:0 4px 0 #211B13;border-color:#3E3527}
+body.dark .gd{background:#2A241C;color:var(--ink);border-color:#3E3527}
+body.dark .gd.on{background:linear-gradient(180deg,#E07E14,#C96A0D);color:#fff}
+body.dark .gd.devil{background:#2E1713;color:#FF5B45;border-color:#5A2A20}
+body.dark .gd.devil.on{background:linear-gradient(180deg,#D93A24,#B92A17);color:#fff}
+body.dark .sitefoot{box-shadow:0 4px 0 #211B13}
+body.dark .foot{color:#7A6B52}
+body.dark .btn-sponsor{background:linear-gradient(180deg,#E07E14,#B9630D);box-shadow:0 4px 0 #8A4A08}
+body.dark .copytip{background:#EFE4D2;color:#1E1A14}
+body.dark .empty{color:#7A6B52}
 @media(max-width:640px){
   .sitefoot{padding:16px 12px 15px;border-radius:20px}
   .sitefoot .cr{font-size:12px}
@@ -181,12 +236,13 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
       <div class="logo">字</div>
       <div>
         <h1>汉字拼音配对消消乐</h1>
-        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除</div>
+        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.0</div>
       </div>
     </div>
     <div class="tools">
       <button type="button" class="btn ghost small" id="btnMute" title="朗读开关"><span id="muteIco">🔊</span> <span id="muteTxt">有声</span></button>
       <input type="checkbox" id="spk" checked hidden>
+      <button class="btn ghost small" id="btnSettings" title="设置">⚙️ 设置</button>
       <button class="btn ghost" id="btnBook">📕 错字库</button>
       <button class="btn ghost" id="btnReset">♻️ 重置</button>
       <button class="btn" id="btnReplay">🎲 重玩一局</button>
@@ -215,8 +271,7 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 
   <div class="foot">
     字库：人教部编版小学语文 1—6 年级写字表 + 地狱难度常用字<br>
-    错题按年级分别保存在本机浏览器，换台设备不互通<br>
-    🔊 全站朗读均使用音频包，无需联网语音引擎
+    错题按年级分别保存在本机浏览器，换台设备不互通 · 可在设置中导出备份
   </div>
 
   <div class="sitefoot">
@@ -276,25 +331,86 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
   </div>
 </div></div>
 
-<!-- ★ 4.1 更新提示弹窗 -->
+<!-- ★ 5.0 开局语音选择 / 设置界面 -->
+<div class="mask" id="mSetup"><div class="modal" style="max-width:520px">
+  <div class="guide-em">🎙️</div>
+  <div class="guide-hd" id="setupTitle">选择朗读方式</div>
+  <div class="tip">选好后点「保存」，随时可以在 ⚙️ 设置里修改</div>
+
+  <label class="vopt" data-v="pack">
+    <input type="radio" name="vsrc" value="pack" checked>
+    <b>📦 音频包（推荐）</b>
+    <div class="d">使用网站内置的真人语音音频文件，音质最好、响应最快。开局会预下载本局音频，也可以随时取消。</div>
+  </label>
+  <label class="vopt" data-v="tts">
+    <input type="radio" name="vsrc" value="tts">
+    <b>🖥️ 本地语音（浏览器自带）</b>
+    <div class="d">使用设备系统自带的语音合成，无需下载任何音频，但不同设备音色差异较大，部分设备可能没有中文语音。</div>
+  </label>
+  <label class="vopt" data-v="api">
+    <input type="radio" name="vsrc" value="api">
+    <b>☁️ 第三方语音 API（进阶）</b>
+    <div class="d">调用任意在线 TTS 接口。此为进阶功能，参数请以你的服务商文档为准；失败时自动降级为本地语音。普通用户请选「音频包」。</div>
+    <div class="apirow" id="apiRow">
+      <div class="d" style="margin-top:8px">① 接口地址模板，用 <b>{text}</b> 表示要读的文字：</div>
+      <input type="text" id="apiBase" placeholder="https://api.example.com/tts?text={text}&voice=alloy" autocomplete="off">
+      <div class="d" style="margin-top:8px">② API Key（可选，也可直接写在上面模板里）：</div>
+      <input type="text" id="apiKey" placeholder="留空表示无需鉴权" autocomplete="off">
+      <div class="d" style="margin-top:8px">③ Key 放在哪里：</div>
+      <select id="apiKeyIn" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
+        <option value="none">不发送（Key 已写在模板里，或无需鉴权）</option>
+        <option value="header">请求头 Authorization: Bearer（OpenAI 等常用）</option>
+        <option value="query">URL 参数（参数名在下方填写，如 key / token）</option>
+      </select>
+      <input type="text" id="apiKeyName" placeholder="URL 参数名（仅「URL 参数」时生效，默认 key）" autocomplete="off" style="margin-top:6px">
+      <div class="d" style="margin-top:8px">④ 接口返回什么：</div>
+      <select id="apiResp" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
+        <option value="audio">直接返回音频文件（mp3 / wav 等）</option>
+        <option value="json">返回 JSON，其中包含音频地址</option>
+      </select>
+      <input type="text" id="apiJPath" placeholder="JSON 取值路径，如 data.url 或 list.0.url（仅「JSON」时生效）" autocomplete="off" style="margin-top:6px">
+      <div class="d" style="margin-top:8px">常见示例：OpenAI 填 <b>https://api.openai.com/v1/audio/speech?text={text}</b> + Bearer Key（注意该接口还需 model/voice 等参数，请按官方文档补全）。</div>
+    </div>
+  </label>
+
+  <div class="d" style="margin-top:14px;text-align:center">🌙 暗黑模式：</div>
+  <select id="darkSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
+    <option value="auto">跟随系统</option>
+    <option value="light">始终浅色</option>
+    <option value="dark">始终深色</option>
+  </select>
+
+  <div class="mbtns">
+    <button class="btn ghost small" id="setupExport" style="display:none">📤 导出数据</button>
+    <button class="btn ghost small" id="setupImport" style="display:none">📥 导入数据</button>
+    <button class="btn" id="setupSave">保存 ▶</button>
+  </div>
+  <input type="file" id="fileImport" accept=".json,application/json" hidden>
+</div></div>
+
+<!-- ★ 5.0 更新提示弹窗 -->
 <div class="mask" id="mGuide"><div class="modal" style="max-width:480px">
   <div class="guide-em">🎉</div>
-  <div class="guide-hd">4.1 版本已上线</div>
-  <div class="tip" style="margin-top:8px">本次更新<b style="color:var(--ok)">进一步优化了朗读流畅性</b>，字词衔接更自然，几乎无需等待。</div>
-  <div class="tip" style="margin-top:12px;color:var(--ink2)">单字、组词、通关语音全部使用音频包，各浏览器兼容性良好 🎧</div>
+  <div class="guide-hd">5.0 版本已上线</div>
+  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">语音方式选择与设置</b>、数据导入导出、暗黑模式，并修复了通关后可能白屏的问题。</div>
+  <div class="tip" style="margin-top:12px;color:var(--ink2)">加载音频时新增取消按钮（Esc 也可以），进度显示更详细 🎧</div>
   <div class="tip" style="margin-top:16px;font-size:13px">💡 如有使用问题，欢迎通过页面底部的反馈邮箱告诉我们</div>
   <div class="mbtns">
     <button class="btn" id="guideOk">我知道了，开始游戏 ▶</button>
   </div>
 </div></div>
 
-<!-- ★ 开局音频加载弹窗（不可跳过） -->
+<!-- ★ 开局音频加载弹窗（不可跳过；可取消，Esc 可取消，点空白不关闭） -->
 <div class="mask" id="mLoad"><div class="modal" style="max-width:400px;text-align:center">
   <div style="font-size:44px">🎧</div>
   <h2>加载中，请稍候</h2>
   <div class="tip" id="loadTip">正在下载本局朗读音频，请稍等…</div>
   <div class="loadbar"><i id="loadBarI"></i></div>
   <div class="tip" id="loadPct">0%</div>
+  <div class="tip" id="loadItem" style="font-size:12px;color:#B9A489;margin-top:2px">准备中…</div>
+  <div class="mbtns">
+    <button class="btn ghost small" id="loadCancel">✕ 取消加载（Esc）</button>
+  </div>
 </div></div>
 
 <!-- ★ 音频加载失败汇总（可截图反馈） -->
@@ -343,20 +459,29 @@ const LS = {
   wrong: g => 'hzpy_wrong_v2_' + g,
   used:  g => 'hzpy_used_v2_'  + g,
   grade: 'hzpy_grade_v2',
-  autoClose: 'hzpy_autoclose_v1'
+  autoClose: 'hzpy_autoclose_v1',
+  voice: 'hzpy_voice_v1',
+  apiBase: 'hzpy_apibase_v1',
+  apiKey: 'hzpy_apikey_v1',
+  apiKeyIn: 'hzpy_apikeyin_v1',
+  apiKeyName: 'hzpy_apikeyname_v1',
+  apiResp: 'hzpy_apiresp_v1',
+  apiJPath: 'hzpy_apijpath_v1',
+  dark: 'hzpy_dark_v1'
 };
-/* ★ Cookie 升到 v5，老用户可重新看到新版通知 */
-const CK = { banner: 'hzpy_notice_v5_tts', guide: 'hzpy_guide_v5_browser' };
+/* ★ Cookie 升到 v6：setup=是否已完成语音选择；guide=更新提示 */
+const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v6', guide: 'hzpy_guide_v6' };
 
 /* ★ 通关语音文案（音频包文件名，位于 audio/words/） */
-const PHRASE_WIN_OK    = '全部完成真棒';       /* 有错字时 */
-const PHRASE_WIN_PERFECT = '太厉害了全部答对';  /* 全对时 */
+const PHRASE_WIN_OK    = '全部完成真棒';
+const PHRASE_WIN_PERFECT = '太厉害了全部答对';
 
 const S = {
   grade: localStorage.getItem(LS.grade) || '1',
   pairs: [], cards: [], sel: [], matched: 0,
   score: 0, combo: 0, best: 0, wrong: [], lock: false,
-  t0: 0, timer: null, onlyWrong: false, winShown: false
+  t0: 0, timer: null, onlyWrong: false, winShown: false,
+  firstRun: false
 };
 const REVIEW = { served: new Set(), cleared: new Set() };
 
@@ -382,6 +507,42 @@ function getBook(g){ return readJSON(LS.wrong(g||S.grade), {}); }
 function saveBook(b, g){ localStorage.setItem(LS.wrong(g||S.grade), JSON.stringify(b)); }
 function getUsed(g){ return readJSON(LS.used(g||S.grade), []); }
 function saveUsed(a, g){ localStorage.setItem(LS.used(g||S.grade), JSON.stringify(a.slice(-4000))); }
+
+/* ---------- 语音来源（★ 5.0） ---------- */
+function getVoiceSrc(){
+  const v = localStorage.getItem(LS.voice);
+  return (v === 'tts' || v === 'api') ? v : 'pack';
+}
+function getApiCfg(){
+  return {
+    tpl:   (localStorage.getItem(LS.apiBase) || '').trim(),
+    key:   (localStorage.getItem(LS.apiKey) || '').trim(),
+    keyIn: localStorage.getItem(LS.apiKeyIn) || 'none',
+    keyName: (localStorage.getItem(LS.apiKeyName) || 'key').trim() || 'key',
+    resp:  localStorage.getItem(LS.apiResp) || 'audio',
+    jpath: (localStorage.getItem(LS.apiJPath) || '').trim()
+  };
+}
+/* 模板 → 请求地址：有 {text} 就替换，没有就追加 ?text= */
+function buildApiUrl(text){
+  const cfg = getApiCfg();
+  let url = cfg.tpl;
+  if(url.indexOf('{text}') >= 0){
+    url = url.replace('{text}', encodeURIComponent(text));
+  }else{
+    url += (url.indexOf('?') >= 0 ? '&' : '?') + 'text=' + encodeURIComponent(text);
+  }
+  if(cfg.key && cfg.keyIn === 'query'){
+    url += (url.indexOf('?') >= 0 ? '&' : '?') + encodeURIComponent(cfg.keyName) + '=' + encodeURIComponent(cfg.key);
+  }
+  return url;
+}
+/* JSON 响应 → 音频地址：按 a.b.0.c 形式取值 */
+function pickJPath(obj, path){
+  try{
+    return String(path).split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  }catch(e){ return null; }
+}
 
 /* ---------- 出题 ---------- */
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -438,7 +599,7 @@ function newGame(keepScore){
   S.pairs.forEach(p => { if(used.indexOf(p.c) < 0) used.push(p.c); });
   saveUsed(used);
   render(); renderWrong(); updateHUD();
-  preloadRoundWithModal(S.pairs);   /* ★ 弹窗下载本局音频，完成后才可开始 */
+  preloadRoundWithModal(S.pairs);
 }
 
 /* ---------- 渲染 ---------- */
@@ -542,10 +703,24 @@ function showOk(p){
   });
 }
 
-/* ★ 弹窗朗读：单字立即播；组词在后台解码，就绪后精确排在单字结束点，无缝衔接 */
+/* ★ 弹窗朗读（5.0：非音频包模式走串行 speakItem，音频包模式无缝衔接） */
 function playOkSequence(p, onDone){
+  const src = getVoiceSrc();
   const gen = ++audioGen;
   stopAudioNow();
+
+  /* 非「音频包」模式：串行播 单字 → 组词（speakItem 内部按来源处理） */
+  if(src !== 'pack'){
+    speakItem('char', p.c, null, () => {
+      if(gen !== audioGen) return;
+      setTimeout(() => {
+        if(gen !== audioGen) return;
+        speakItem('word', p.w, null, () => { if(gen === audioGen) onDone && onDone(); }, gen);
+      }, 80);
+    }, gen);
+    return;
+  }
+
   const cKey = packKey('char', p.c), wKey = packKey('word', p.w);
   const cReady = preloadAudio('char', p.c);
   const wReady = preloadAudio('word', p.w);
@@ -555,7 +730,6 @@ function playOkSequence(p, onDone){
     const ctx = ensureCtx();
     const cBuf = decodedBuf.get(cKey);
 
-    /* ===== Web Audio：单字先播，组词就绪后精确衔接 ===== */
     if(USE_WA && cBuf && ctx){
       const t0 = ctx.currentTime + 0.04;
       playBuffer(cBuf, cKey, null, null, gen, t0);
@@ -578,19 +752,15 @@ function playOkSequence(p, onDone){
       return;
     }
 
-    /* ===== 老浏览器 / 无 Web Audio：串行 <audio> 元素 ===== */
-    playSerialOk(p, gen, onDone);
-  });
-}
-
-function playSerialOk(p, gen, onDone){
-  speakItem('char', p.c, null, () => {
-    if(gen !== audioGen) return;
-    setTimeout(() => {
+    /* 老浏览器：串行 */
+    speakItem('char', p.c, null, () => {
       if(gen !== audioGen) return;
-      speakItem('word', p.w, null, () => { if(gen === audioGen) onDone && onDone(); }, gen);
-    }, 80);
-  }, gen);
+      setTimeout(() => {
+        if(gen !== audioGen) return;
+        speakItem('word', p.w, null, () => { if(gen === audioGen) onDone && onDone(); }, gen);
+      }, 80);
+    }, gen);
+  });
 }
 
 function closeOk(){
@@ -623,6 +793,13 @@ function win(){
   fireworks();
 }
 
+/* ★ 5.0 修复白屏：关闭胜利弹窗后自动开新一局 */
+function dismissWinAndRestart(){
+  $('#mWin').classList.remove('show');
+  renderGrades();
+  newGame(true);
+}
+
 /* ---------- 错字库 ---------- */
 function openBook(){
   const bk = getBook();
@@ -651,7 +828,7 @@ function openBook(){
 }
 
 /* ================================================================
- *  朗读系统
+ *  朗读系统（★ 5.0：支持 音频包 / 本地TTS / 第三方API 三种来源）
  * ================================================================ */
 
 /* ---------- 进度条 ---------- */
@@ -705,6 +882,23 @@ function decodeAB(ctx, ab){
   });
 }
 
+/* ★ 降级提醒：每次会话最多提示 2 次，长显示时间 */
+let fallbackCount = 0;
+function notifyFallback(reason){
+  if(fallbackCount >= 2) return;
+  fallbackCount++;
+  toast2('⚠️ 在线语音没成功，已改用本地语音', '原因：' + reason + '（可在 ⚙️ 设置里更换朗读方式）');
+}
+/* 长 toast：5 秒，与普通 1.4 秒的区分开 */
+let toast2Timer = null;
+function toast2(t, s){
+  const box = $('#toast');
+  $('#toastT').textContent = t; $('#toastS').textContent = s;
+  box.classList.add('show');
+  clearTimeout(toast2Timer);
+  toast2Timer = setTimeout(() => box.classList.remove('show'), 5000);
+}
+
 /* ---------- 会话令牌 ---------- */
 let audioGen = 0;
 let stopLocalFn = null;
@@ -729,15 +923,14 @@ const decodedBuf = new Map();
 const blobUrls   = new Map();
 const packMissing = new Set();
 const packLoading = new Map();
-const badPack = [];              /* ★ 本局加载失败的音频清单 */
-const LOAD_TIMEOUT = 15000;      /* ★ 单条音频下载超时（毫秒） */
+const badPack = [];
+/* ★ 网络阶段 30 秒、解码阶段 15 秒分开计时 */
+const NET_TIMEOUT = 30000;
+const DEC_TIMEOUT = 15000;
 
 function packKey(kind, text){ return kind + ':' + text; }
 function packUrl(kind, text){
   return (kind === 'word' ? 'audio/words/' : 'audio/') + encodeURIComponent(text) + '.mp3';
-}
-function preloadRoundAudio(pairs){
-  pairs.forEach(p => { preloadAudio('char', p.c); preloadAudio('word', p.w); });
 }
 function trimDecoded(){
   if(decodedBuf.size <= MAX_CACHE) return;
@@ -756,7 +949,7 @@ function trimBlobs(){
   keys.forEach(k => { try{ URL.revokeObjectURL(blobUrls.get(k)); }catch(e){} blobUrls.delete(k); });
 }
 
-/* ★ 单条音频下载：15 秒超时兜底 + 失败记录 */
+/* ★ 单条音频下载：网络/解码分开超时；仅 404 永久跳过，其它失败下局可重试 */
 function preloadAudio(kind, text){
   if(!text) return Promise.resolve(false);
   if(kind === 'char' && !isHanzi(text)) return Promise.resolve(false);
@@ -765,21 +958,34 @@ function preloadAudio(kind, text){
   if(packMissing.has(key)) return Promise.resolve(false);
   if(packLoading.has(key)) return packLoading.get(key);
 
-  let timer = null;
+  let netTimer = null, decTimer = null;
+  const fail = (reason, permanent) => {
+    clearTimeout(netTimer); clearTimeout(decTimer);
+    if(permanent) packMissing.add(key);
+    if(!badPack.some(x => x.kind === kind && x.text === text)){
+      badPack.push({ kind, text, reason });
+    }
+    packLoading.delete(key);
+  };
+
   const pr = new Promise(resolve => {
-    /* ★ 15 秒兜底：超时即视为失败，不再等待，直接进入下一条 */
-    timer = setTimeout(() => {
-      packMissing.add(key);
-      if(!badPack.some(x => x.kind === kind && x.text === text)){
-        badPack.push({ kind, text, reason: '超时 15 秒' });
-      }
-      packLoading.delete(key);
+    netTimer = setTimeout(() => {
+      fail('网络超时 30 秒', false);
       resolve(false);
-    }, LOAD_TIMEOUT);
+    }, NET_TIMEOUT);
 
     fetch(packUrl(kind, text))
-      .then(r => { if(!r.ok) throw new Error('http-' + r.status); return r.arrayBuffer(); })
+      .then(r => {
+        if(!r.ok) throw new Error('http-' + r.status);
+        return r.arrayBuffer();
+      })
       .then(ab => {
+        clearTimeout(netTimer);
+        decTimer = setTimeout(() => {
+          fail('解码超时 15 秒', false);
+          resolve(false);
+        }, DEC_TIMEOUT);
+
         if(USE_WA){
           return decodeAB(ensureCtx(), ab).then(buf => {
             decodedBuf.set(key, buf); trimDecoded();
@@ -789,18 +995,13 @@ function preloadAudio(kind, text){
         trimBlobs();
       })
       .then(() => {
-        clearTimeout(timer);
+        clearTimeout(netTimer); clearTimeout(decTimer);
         packLoading.delete(key);
         resolve(true);
       })
       .catch(err => {
-        clearTimeout(timer);
-        packLoading.delete(key);
         const msg = String((err && err.message) || err);
-        if(msg.indexOf('404') >= 0) packMissing.add(key);
-        if(!badPack.some(x => x.kind === kind && x.text === text)){
-          badPack.push({ kind, text, reason: msg });
-        }
+        fail(msg, msg.indexOf('404') >= 0);
         resolve(false);
       });
   });
@@ -809,9 +1010,13 @@ function preloadAudio(kind, text){
   return pr;
 }
 
-/* ★ 开局音频下载弹窗：真实进度 + 单条超时兜底 + 失败汇总 */
+/* ★ 开局音频下载弹窗：详细进度 + 可取消（Esc/按钮），点空白不关闭 */
+let loadCancelled = false;
 function preloadRoundWithModal(pairs){
-  badPack.length = 0;   /* 每局清空失败清单 */
+  if(getVoiceSrc() !== 'pack') return;   /* 非音频包模式无需预下载 */
+  badPack.length = 0;
+  loadCancelled = false;
+
   const list = [], seen = new Set();
   pairs.forEach(p => {
     [['char', p.c], ['word', p.w]].forEach(([k, t]) => {
@@ -830,7 +1035,8 @@ function preloadRoundWithModal(pairs){
 
   const mask = $('#mLoad');
   mask.classList.add('show');
-  $('#loadTip').textContent = '正在下载本局朗读音频，请稍等…';
+  $('#loadTip').textContent = '正在下载本局朗读音频（共 ' + todo.length + ' 个）';
+  $('#loadItem').textContent = '准备中…';
   let done = 0;
   const total = todo.length;
   const update = () => {
@@ -840,18 +1046,30 @@ function preloadRoundWithModal(pairs){
   };
   update();
   todo.forEach(([k, t]) => {
-    preloadAudio(k, t).then(() => {
+    $('#loadItem').textContent = '当前：' + (k === 'char' ? '单字' : '组词') + '「' + t + '」';
+    preloadAudio(k, t).then(ok => {
+      if(loadCancelled) return;
       done++;
       update();
+      $('#loadItem').textContent = ok
+        ? '已下载：「' + t + '」（' + done + '/' + total + '）'
+        : '已跳过：「' + t + '」（' + done + '/' + total + '）';
       if(done >= total){
-        $('#loadTip').textContent = '下载完成，开始游戏！';
+        $('#loadTip').textContent = badPack.length ? '下载完成（部分失败）' : '下载完成，开始游戏！';
         setTimeout(() => {
+          if(loadCancelled) return;
           mask.classList.remove('show');
           showLoadFail();
         }, 260);
       }
     });
   });
+}
+/* ★ 取消加载：关弹窗，音频改为使用时现取，失败自动降级 */
+function cancelLoad(){
+  loadCancelled = true;
+  $('#mLoad').classList.remove('show');
+  toast('已取消下载', '音频将在使用时现取，失败自动换本地语音');
 }
 
 /* ★ 加载失败汇总弹窗（可截图发给开发者） */
@@ -867,7 +1085,7 @@ function showLoadFail(){
   $('#mFail').classList.add('show');
 }
 
-/* ---------- 本地 TTS 预热（仅最终兜底） ---------- */
+/* ---------- 本地 TTS 预热 ---------- */
 let ttsWarmed = false;
 function warmUpTTS(){
   if(ttsWarmed || !window.speechSynthesis) return;
@@ -916,7 +1134,7 @@ function playBuffer(buf, key, cardId, onDone, gen, when){
   }, waitMs + dur * 1000 + 3000);
 }
 
-/* ---------- 老浏览器：<audio> 元素播放 mp3 ---------- */
+/* ---------- <audio> 元素播放（老浏览器 / 第三方API） ---------- */
 function playElement(url, key, cardId, onDone, gen){
   const a = new Audio();
   a.preload = 'auto';
@@ -938,13 +1156,62 @@ function playElement(url, key, cardId, onDone, gen){
   setTimeout(() => { if(!settled){ settled = true; cleanup(); setPlayingCard(null); fullTTSBar(); if(gen === audioGen) onDone && onDone(); } }, 15000);
 }
 
-/* ---------- 统一入口 ---------- */
+/* ---------- 统一入口（★ 5.0：按语音来源分发） ---------- */
 function speakItem(kind, text, cardId, onEndSeq, genIn){
   kind = kind || 'char';
-  stopAudioNow();
+  const src = getVoiceSrc();
   const gen = (genIn != null) ? genIn : audioGen;
-  const key = packKey(kind, text);
   const done = () => { if(gen === audioGen) onEndSeq && onEndSeq(); };
+
+  /* 本地语音：直接 TTS（无降级，不提示） */
+  if(src === 'tts' || !text){
+    stopAudioNow();
+    speakLocalTTS(text, done, cardId, gen);
+    return;
+  }
+
+  /* 第三方语音 API（进阶）：失败降级本地 TTS 并提示 */
+  if(src === 'api'){
+    stopAudioNow();
+    const cfg = getApiCfg();
+    if(!cfg.tpl){ speakLocalTTS(text, done, cardId, gen); return; }
+    const akey = 'api:' + cfg.tpl + ':' + text;
+    if(blobUrls.has(akey)){ playElement(blobUrls.get(akey), akey, cardId, done, gen); return; }
+    setPlayingCard(cardId); showTTSBar();
+    const opt = {};
+    if(cfg.key && cfg.keyIn === 'header') opt.headers = { 'Authorization': 'Bearer ' + cfg.key };
+    fetch(buildApiUrl(text), opt)
+      .then(r => {
+        if(!r.ok) throw new Error('http-' + r.status);
+        return r.arrayBuffer();
+      })
+      .then(async ab => {
+        if(gen !== audioGen) return;
+        let audioUrl = null;
+        if(cfg.resp === 'json'){
+          try{ audioUrl = pickJPath(JSON.parse(new TextDecoder().decode(ab)), cfg.jpath); }catch(e){}
+          if(!audioUrl) throw new Error('json-path-fail');
+          const r2 = await fetch(audioUrl);
+          if(!r2.ok) throw new Error('http-' + r2.status);
+          ab = await r2.arrayBuffer();
+          if(gen !== audioGen) return;
+        }
+        const u = URL.createObjectURL(new Blob([ab], { type:'audio/mpeg' }));
+        blobUrls.set(akey, u); trimBlobs();
+        playElement(u, akey, cardId, done, gen);
+      })
+      .catch(() => {
+        if(gen !== audioGen) return;
+        setPlayingCard(null); fullTTSBar();
+        notifyFallback('接口调用失败');
+        speakLocalTTS(text, done, cardId, gen);
+      });
+    return;
+  }
+
+  /* 音频包（默认）：现取失败降级本地 TTS 并提示 */
+  stopAudioNow();
+  const key = packKey(kind, text);
 
   if(USE_WA){
     const buf = decodedBuf.get(key);
@@ -974,14 +1241,15 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
     .catch(() => {
       if(gen !== audioGen) return;
       setPlayingCard(null); fullTTSBar();
+      notifyFallback('音频包加载失败');
       speakLocalTTS(text, done, cardId, gen);
     });
 }
 
-/* ---------- 本地 TTS（最终兜底） ---------- */
+/* ---------- 本地 TTS（兜底） ---------- */
 function speakLocalTTS(txt, onEndSeq, cardId, genIn){
   const gen = (genIn != null) ? genIn : audioGen;
-  if(!window.speechSynthesis){ if(gen === audioGen && onEndSeq) onEndSeq(); return; }
+  if(!window.speechSynthesis || !txt){ if(gen === audioGen && onEndSeq) onEndSeq(); return; }
   activeSources.forEach(s => { try { s.onended = null; s.stop(); } catch(e){} });
   activeSources = [];
   activeEls.forEach(a => { try { a.onended = null; a.pause(); } catch(e){} });
@@ -1089,9 +1357,116 @@ function renderGrades(){
   $('#g1tip').classList.toggle('show', S.grade === '1');
 }
 
+/* ============== 暗黑模式（★ 5.0） ============== */
+const mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function applyDark(){
+  const mode = localStorage.getItem(LS.dark) || 'auto';
+  const isDark = mode === 'dark' || (mode === 'auto' && mqDark && mqDark.matches);
+  document.body.classList.toggle('dark', isDark);
+}
+if(mqDark && mqDark.addEventListener) mqDark.addEventListener('change', applyDark);
+
+/* ============== 语音选择 / 设置（★ 5.0） ============== */
+function syncSetupUI(){
+  const cur = getVoiceSrc();
+  document.querySelectorAll('.vopt').forEach(o => {
+    const on = o.dataset.v === cur;
+    o.classList.toggle('on', on);
+    o.querySelector('input').checked = on;
+  });
+  $('#apiRow').classList.toggle('show', cur === 'api');
+  $('#apiBase').value = localStorage.getItem(LS.apiBase) || '';
+  $('#apiKey').value = localStorage.getItem(LS.apiKey) || '';
+  $('#apiKeyIn').value = localStorage.getItem(LS.apiKeyIn) || 'none';
+  $('#apiKeyName').value = localStorage.getItem(LS.apiKeyName) || '';
+  $('#apiResp').value = localStorage.getItem(LS.apiResp) || 'audio';
+  $('#apiJPath').value = localStorage.getItem(LS.apiJPath) || '';
+  $('#darkSel').value = localStorage.getItem(LS.dark) || 'auto';
+  const first = S.firstRun;
+  $('#setupExport').style.display = first ? 'none' : '';
+  $('#setupImport').style.display = first ? 'none' : '';
+}
+function openSetup(first){
+  S.firstRun = !!first;
+  $('#setupTitle').textContent = first ? '欢迎！先选择朗读方式' : '⚙️ 设置';
+  syncSetupUI();
+  $('#mSetup').classList.add('show');
+}
+function saveSetup(){
+  const sel = document.querySelector('input[name="vsrc"]:checked');
+  const v = sel ? sel.value : 'pack';
+  localStorage.setItem(LS.voice, v);
+  localStorage.setItem(LS.dark, $('#darkSel').value);
+  applyDark();
+  if(v === 'api'){
+    const b = $('#apiBase').value.trim();
+    if(b) localStorage.setItem(LS.apiBase, b);
+    localStorage.setItem(LS.apiKey, $('#apiKey').value.trim());
+    localStorage.setItem(LS.apiKeyIn, $('#apiKeyIn').value);
+    localStorage.setItem(LS.apiKeyName, $('#apiKeyName').value.trim());
+    localStorage.setItem(LS.apiResp, $('#apiResp').value);
+    localStorage.setItem(LS.apiJPath, $('#apiJPath').value.trim());
+  }
+  ckSet(CK.setup, '1');
+  $('#mSetup').classList.remove('show');
+  const vName = (v === 'pack' ? '音频包' : v === 'tts' ? '本地语音' : '第三方语音');
+  if(S.firstRun){
+    S.firstRun = false;
+    newGame(false);
+    initNotify(); initGuide();
+    toast('设置完成', '朗读方式：' + vName);
+  }else{
+    toast('设置已保存', '朗读方式：' + vName);
+  }
+}
+
+/* ---------- 数据导入 / 导出（★ 5.0） ---------- */
+const DATA_KEYS = ['hzpy_grade_v2','hzpy_autoclose_v1','hzpy_dark_v1',
+  'hzpy_apibase_v1','hzpy_apikey_v1','hzpy_apikeyin_v1','hzpy_apikeyname_v1','hzpy_apiresp_v1','hzpy_apijpath_v1',
+  'hzpy_wrong_v2_1','hzpy_wrong_v2_2','hzpy_wrong_v2_3','hzpy_wrong_v2_4','hzpy_wrong_v2_5','hzpy_wrong_v2_6','hzpy_wrong_v2_hell',
+  'hzpy_used_v2_1','hzpy_used_v2_2','hzpy_used_v2_3','hzpy_used_v2_4','hzpy_used_v2_5','hzpy_used_v2_6','hzpy_used_v2_hell'];
+function exportData(){
+  const data = {};
+  DATA_KEYS.forEach(k => {
+    const v = localStorage.getItem(k);
+    if(v != null) data[k] = v;
+  });
+  const out = { app: 'hzpy', ver: 5, exported: new Date().toISOString(), data };
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'hzpy-backup-' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('已导出', '备份文件已下载，妥善保存');
+}
+function importData(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    try{
+      const obj = JSON.parse(String(fr.result));
+      const data = obj && obj.data ? obj.data : obj;
+      let n = 0;
+      Object.keys(data).forEach(k => {
+        if(DATA_KEYS.indexOf(k) >= 0 && typeof data[k] === 'string'){
+          localStorage.setItem(k, data[k]); n++;
+        }
+      });
+      if(!n) throw new Error('没有可导入的数据');
+      toast('导入成功', '共恢复 ' + n + ' 项，即将刷新页面');
+      setTimeout(() => location.reload(), 1200);
+    }catch(e){
+      toast('导入失败', String(e.message || e));
+    }
+  };
+  fr.onerror = () => toast('导入失败', '文件读取失败');
+  fr.readAsText(file);
+}
+
 /* ============== 横幅通知 ============== */
 const NOTICE_ITEMS = [
-  {em:'🚀', t:'4.1 版本已经上线，进一步优化了朗读流畅性！'},
+  {em:'🚀', t:'5.0 版本已上线：语音方式自由选择、数据可导入导出、暗黑模式！'},
   {em:'🛠️', t:'如有使用问题，欢迎通过页面底部的反馈邮箱反馈。'}
 ];
 function initNotify(){
@@ -1111,7 +1486,7 @@ function initNotify(){
   $('#notifyX').addEventListener('click', () => { box.classList.remove('on'); ckSet(CK.banner, '1'); });
 }
 
-/* ============== 4.1 更新提示弹窗 ============== */
+/* ============== 5.0 更新提示弹窗 ============== */
 function initGuide(){
   if(ckGet(CK.guide)) return;
   setTimeout(() => $('#mGuide').classList.add('show'), 320);
@@ -1122,6 +1497,28 @@ function initGuide(){
 $('#btnReplay').addEventListener('click', () => { stopAllAudio(); newGame(true); });
 $('#btnReset').addEventListener('click', () => { stopAllAudio(); S.best = 0; newGame(false); toast('已重置','分数清零，重新开始'); });
 $('#btnBook').addEventListener('click', openBook);
+$('#btnSettings').addEventListener('click', () => { stopAllAudio(); openSetup(false); });
+
+/* 语音选择界面 */
+$('#setupSave').addEventListener('click', saveSetup);
+document.querySelectorAll('.vopt').forEach(o => {
+  o.addEventListener('click', () => {
+    document.querySelectorAll('.vopt').forEach(x => x.classList.remove('on'));
+    o.classList.add('on');
+    o.querySelector('input').checked = true;
+    $('#apiRow').classList.toggle('show', o.dataset.v === 'api');
+  });
+});
+$('#setupExport').addEventListener('click', exportData);
+$('#setupImport').addEventListener('click', () => $('#fileImport').click());
+$('#fileImport').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if(f) importData(f);
+  e.target.value = '';
+});
+
+/* 加载弹窗：取消按钮；点空白不关闭 */
+$('#loadCancel').addEventListener('click', cancelLoad);
 
 function renderMute(){
   const on = $('#spk').checked;
@@ -1135,7 +1532,13 @@ $('#btnMute').addEventListener('click', () => {
 });
 renderMute();
 
-$('#bookClose').addEventListener('click', () => $('#mBook').classList.remove('show'));
+$('#bookClose').addEventListener('click', () => {
+  $('#mBook').classList.remove('show');
+  /* ★ 5.0 修复：通关状态下从错字库返回，重新显示胜利弹窗而不是白屏 */
+  if(S.winShown && S.matched >= PAIR_N && !$('#mWin').classList.contains('show')){
+    $('#mWin').classList.add('show');
+  }
+});
 $('#bookPractice').addEventListener('click', () => {
   $('#mBook').classList.remove('show'); stopAllAudio(); S.onlyWrong = true; newGame(false);
   toast('错字复习模式','本局全部来自错字库');
@@ -1161,9 +1564,20 @@ $('#autoClose').addEventListener('change', () => {
   localStorage.setItem(LS.autoClose, $('#autoClose').checked ? '1' : '0');
 });
 $('#autoClose').checked = localStorage.getItem(LS.autoClose) === '1';
-$('#winAgain').addEventListener('click', () => { $('#mWin').classList.remove('show'); stopAllAudio(); renderGrades(); newGame(true); });
+
+/* ★ 5.0 修复：胜利弹窗关掉后自动开新一局（点「再来一局」/点背景） */
+$('#winAgain').addEventListener('click', dismissWinAndRestart);
 $('#winBook').addEventListener('click', () => { $('#mWin').classList.remove('show'); openBook(); });
-$('#mBook').addEventListener('click', e => { if(e.target.id === 'mBook') $('#mBook').classList.remove('show'); });
+$('#mWin').addEventListener('click', e => { if(e.target.id === 'mWin') dismissWinAndRestart(); });
+
+$('#mBook').addEventListener('click', e => {
+  if(e.target.id === 'mBook'){
+    $('#mBook').classList.remove('show');
+    if(S.winShown && S.matched >= PAIR_N && !$('#mWin').classList.contains('show')){
+      $('#mWin').classList.add('show');
+    }
+  }
+});
 $('#mGuide').addEventListener('click', e => { if(e.target.id === 'mGuide'){ $('#mGuide').classList.remove('show'); ckSet(CK.guide,'1'); } });
 
 /* ★ 失败弹窗：复制详情 / 继续游戏 */
@@ -1178,18 +1592,24 @@ $('#failCopy').addEventListener('click', () => {
 });
 $('#mFail').addEventListener('click', e => { if(e.target.id === 'mFail') $('#mFail').classList.remove('show'); });
 
-/* ★ Esc 关闭弹窗，但加载弹窗除外（不可跳过） */
+/* ★ Esc：加载中→取消加载；其它弹窗→关闭；胜利弹窗被关→自动开新一局（加载弹窗点空白不关闭） */
 document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){
-    document.querySelectorAll('.mask.show').forEach(m => {
-      if(m.id !== 'mLoad') m.classList.remove('show');
-    });
-  }
+  if(e.key !== 'Escape') return;
+  if($('#mLoad').classList.contains('show')){ cancelLoad(); return; }
+  const winWasOpen = $('#mWin').classList.contains('show');
+  document.querySelectorAll('.mask.show').forEach(m => m.classList.remove('show'));
+  if(winWasOpen){ dismissWinAndRestart(); return; }
+  if(S.winShown && S.matched >= PAIR_N){ $('#mWin').classList.add('show'); }
 });
 
-/* ---------- 启动 ---------- */
-initVoice(); renderGrades(); newGame(false);
-initNotify(); initGuide();
+/* ---------- 启动（★ 5.0：首次打开先选语音方式，选完才出题） ---------- */
+initVoice(); applyDark(); renderGrades();
+if(ckGet(CK.setup)){
+  newGame(false);
+  initNotify(); initGuide();
+}else{
+  openSetup(true);
+}
 
 /* 首次交互：解锁 Web Audio + 预热本地 TTS */
 ['pointerdown','touchstart','keydown'].forEach(ev => {
