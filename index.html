@@ -100,7 +100,7 @@ body.hell .card.sel{background:#FFDDD6;box-shadow:0 0 0 5px rgba(226,61,40,.2),v
 body.hell .card.playing{border-color:var(--hell);box-shadow:0 0 0 5px rgba(226,61,40,.25), 0 0 18px rgba(226,61,40,.45), var(--shadow)}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.16);box-shadow:0 0 0 12px rgba(79,180,119,.28)}100%{transform:scale(0);opacity:0}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateY(-9px)}40%{transform:translateY(9px)}60%{transform:translateY(-6px)}80%{transform:translateY(6px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .wrongbar{background:var(--panel);border:2px dashed #F0C9A8;border-radius:24px;padding:14px 16px;min-height:66px}
 .wrongbar h3{margin:0 0 8px;font-size:15px;color:var(--err);display:flex;align-items:center;gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -173,13 +173,13 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 .ritem{display:flex;align-items:center;gap:12px;background:#FFF6EC;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
 .ritem.good{background:#F1FBF4;border-color:#BFE6CE}
 .ritem.bad{background:#FFF0EA;border-color:#F8D3C4}
-.ritem .rc{font-size:26px;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:800;width:36px;text-align:center;flex:none}
+.ritem .rc{font-size:26px;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:800;width:34px;text-align:center;flex:none}
 .ritem .rb{flex:1;min-width:0}
-.ritem .rt{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2);gap:10px}
-.ritem .rt span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ritem .rt span:last-child{flex:none;font-weight:700;color:var(--brand-d)}
+.ritem .rt{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;color:var(--ink2);gap:4px 10px;flex-wrap:wrap}
+.ritem .rt .nm{flex:1 1 110px;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;word-break:break-word;line-height:1.55}
+.ritem .rt .pc{flex:none;font-weight:700;color:var(--brand-d);white-space:nowrap}
 .rbar{height:9px;background:#F0E2C8;border-radius:99px;overflow:hidden;margin-top:6px}
-.rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD166,var(--brand));transition:width .3s}
+.rbar i{display:block;height:100%;max-width:100%;border-radius:99px;background:linear-gradient(90deg,#FFD166,var(--brand));transition:width .3s}
 .ritem.good .rbar i{background:linear-gradient(90deg,#8FD9AE,var(--ok))}
 .ritem.bad .rbar i{background:linear-gradient(90deg,#F5A894,var(--err))}
 body.dark{
@@ -897,8 +897,8 @@ function openReport(){
     const r = x.n ? Math.round(x.ok / x.n * 100) : 0;
     const cls = x.n < 2 ? '' : (r >= 80 ? ' good' : (r < 50 ? ' bad' : ''));
     return '<div class="ritem' + cls + '"><div class="rc">' + x.c + '</div>' +
-      '<div class="rb"><div class="rt"><span>' + x.p + ' · ' + (x.w||'') + '</span>' +
-      '<span>' + r + '%　' + x.ok + '/' + x.n + ' 次</span></div>' +
+      '<div class="rb"><div class="rt"><span class="nm">' + (x.p||'?') + ' · ' + (x.w||'—') + '</span>' +
+      '<span class="pc">' + r + '%　' + x.ok + '/' + x.n + ' 次</span></div>' +
       '<div class="rbar"><i style="width:' + r + '%"></i></div></div></div>';
   }).join('') : '<div class="empty" style="text-align:center;padding:24px">还没有练习记录，先玩一局吧！</div>';
   $('#reportClear').style.display = items.length ? '' : 'none';
@@ -1175,7 +1175,7 @@ function loadAudioBytes(kind, text, signal){
     }
     return fetchWithTimeout(packUrl(kind, text), NET_TIMEOUT, signal)
       .then(ab => {
-        try{ idbPut(key, new Uint8Array(ab)); idbTrim(); }catch(e){}
+        try{ idbPut(key, new Uint8Array(ab)); }catch(e){}
         return ab;
       });
   });
