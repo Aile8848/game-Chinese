@@ -6,6 +6,10 @@
 <title>汉字拼音配对消消乐 · 小学语文生字练习</title>
 <link rel="icon" href="/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="/logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF9E2C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
   --bg:#FFF7E9; --bg2:#FDEFD8; --panel:#FFFDF7; --line:#F0DFC0;
@@ -26,6 +30,8 @@ body.hell{--brand:#E23D28;--brand-d:#C42D1A;--pinyin:#FFE3DE;--bg:#FFF3F0;--bg2:
 .ttsbar{position:fixed;top:0;left:0;right:0;height:6px;background:rgba(0,0,0,.06);z-index:200;display:none;overflow:hidden}
 .ttsbar i{display:block;height:100%;width:0;border-radius:0 99px 99px 0;background:linear-gradient(90deg,var(--brand-d),var(--brand),#FFD166);box-shadow:0 0 10px rgba(255,158,44,.6);transition:width .28s ease}
 .ttsbar.on{display:block}
+.offbar{display:none;position:sticky;top:0;z-index:50;background:#3A2E1C;color:#F0C67E;border-bottom:2px solid #5A4728;padding:9px 12px;text-align:center;font-size:13px;font-weight:700}
+.offbar.on{display:block}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:56px;height:56px;border-radius:20px;background:linear-gradient(160deg,#FFC46B,var(--brand));display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow);flex:none}
@@ -94,7 +100,7 @@ body.hell .card.sel{background:#FFDDD6;box-shadow:0 0 0 5px rgba(226,61,40,.2),v
 body.hell .card.playing{border-color:var(--hell);box-shadow:0 0 0 5px rgba(226,61,40,.25), 0 0 18px rgba(226,61,40,.45), var(--shadow)}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.16);box-shadow:0 0 0 12px rgba(79,180,119,.28)}100%{transform:scale(0);opacity:0}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateY(-9px)}40%{transform:translateY(9px)}60%{transform:translateY(-6px)}80%{transform:translateY(6px)}}
 .wrongbar{background:var(--panel);border:2px dashed #F0C9A8;border-radius:24px;padding:14px 16px;min-height:66px}
 .wrongbar h3{margin:0 0 8px;font-size:15px;color:var(--err);display:flex;align-items:center;gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -148,7 +154,6 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 .loadbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD166,var(--brand));transition:width .25s}
 .faillist{margin-top:12px;padding:12px 14px;background:#FFF6EC;border:2px solid var(--line);border-radius:16px;font-size:13px;color:var(--err);line-height:1.9;max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-all}
 .failurl{margin-top:4px;padding:8px 10px;background:#F7F2E8;border-radius:10px;font-size:11px;color:var(--ink2);line-height:1.7;max-height:100px;overflow:auto;white-space:pre-wrap;word-break:break-all}
-/* ★ 5.0 设置/开局选择 */
 .vopt{display:block;background:#FFF9EF;border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;cursor:pointer;transition:.15s}
 .vopt:hover{border-color:var(--brand)}
 .vopt.on{border-color:var(--brand-d);background:#FFEFDA;box-shadow:0 3px 0 #F3C68E}
@@ -160,7 +165,23 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 .apirow input{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);margin-top:6px}
 .apirow input:focus{outline:none;border-color:var(--brand)}
 .apirow select{margin-top:6px}
-/* ★ 5.0 暗黑模式 */
+.rsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin:14px 0}
+.rsum .s{background:#FFF6EC;border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.rsum .s b{display:block;font-size:21px;color:var(--brand-d);line-height:1.2}
+.rsum .s span{font-size:11px;color:var(--ink2)}
+.rlist{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.ritem{display:flex;align-items:center;gap:12px;background:#FFF6EC;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.ritem.good{background:#F1FBF4;border-color:#BFE6CE}
+.ritem.bad{background:#FFF0EA;border-color:#F8D3C4}
+.ritem .rc{font-size:26px;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:800;width:36px;text-align:center;flex:none}
+.ritem .rb{flex:1;min-width:0}
+.ritem .rt{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2);gap:10px}
+.ritem .rt span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ritem .rt span:last-child{flex:none;font-weight:700;color:var(--brand-d)}
+.rbar{height:9px;background:#F0E2C8;border-radius:99px;overflow:hidden;margin-top:6px}
+.rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD166,var(--brand));transition:width .3s}
+.ritem.good .rbar i{background:linear-gradient(90deg,#8FD9AE,var(--ok))}
+.ritem.bad .rbar i{background:linear-gradient(90deg,#F5A894,var(--err))}
 body.dark{
   --bg:#1E1A14; --bg2:#16120D; --panel:#2A241C; --line:#3E3527;
   --ink:#EFE4D2; --ink2:#A89878; --brand:#FFA63F; --brand-d:#E07E14;
@@ -178,6 +199,7 @@ body.dark .notify .it{color:#D4B075}
 body.dark .notify .x{background:#2A241C;color:#C9A55E;border-color:#5A4728}
 body.dark .notify .fade.l{background:linear-gradient(90deg,#332A1C,transparent)}
 body.dark .notify .fade.r{background:linear-gradient(270deg,#2A2214,transparent)}
+body.dark .offbar{background:#33291A;color:#F0C67E;border-bottom-color:#4A3A28}
 body.dark .bar{background:#33291A;border-color:#3E3527}
 body.dark .bar i{background:linear-gradient(90deg,#E07E14,#FFA63F)}
 body.dark .wrongbar{border-color:#4A3A28}
@@ -207,6 +229,11 @@ body.dark .foot{color:#7A6B52}
 body.dark .btn-sponsor{background:linear-gradient(180deg,#E07E14,#B9630D);box-shadow:0 4px 0 #8A4A08}
 body.dark .copytip{background:#EFE4D2;color:#1E1A14}
 body.dark .empty{color:#7A6B52}
+body.dark .rsum .s{background:#262017;border-color:#3E3527}
+body.dark .ritem{background:#262017;border-color:#3E3527}
+body.dark .ritem.good{background:#1C2A20;border-color:#2E5A40}
+body.dark .ritem.bad{background:#33241C;border-color:#4A3028}
+body.dark .rbar{background:#33291A}
 @media(max-width:640px){
   .sitefoot{padding:16px 12px 15px;border-radius:20px}
   .sitefoot .cr{font-size:12px}
@@ -224,6 +251,8 @@ body.dark .empty{color:#7A6B52}
 <div class="ttsbar" id="ttsBar"><i id="ttsBarI"></i></div>
 
 <div class="wrap">
+  <div class="offbar" id="offBar">📴 当前处于离线状态 — 正在使用已缓存的音频，游戏仍可正常进行</div>
+
   <div class="notify" id="notify">
     <span class="fade l"></span>
     <div class="track" id="notifyTrack"></div>
@@ -236,13 +265,14 @@ body.dark .empty{color:#7A6B52}
       <div class="logo">字</div>
       <div>
         <h1>汉字拼音配对消消乐</h1>
-        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.0</div>
+        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.1</div>
       </div>
     </div>
     <div class="tools">
       <button type="button" class="btn ghost small" id="btnMute" title="朗读开关"><span id="muteIco">🔊</span> <span id="muteTxt">有声</span></button>
       <input type="checkbox" id="spk" checked hidden>
       <button class="btn ghost small" id="btnSettings" title="设置">⚙️ 设置</button>
+      <button class="btn ghost small" id="btnReport" title="学习报告">📊 报告</button>
       <button class="btn ghost" id="btnBook">📕 错字库</button>
       <button class="btn ghost" id="btnReset">♻️ 重置</button>
       <button class="btn" id="btnReplay">🎲 重玩一局</button>
@@ -271,7 +301,8 @@ body.dark .empty{color:#7A6B52}
 
   <div class="foot">
     字库：人教部编版小学语文 1—6 年级写字表 + 地狱难度常用字<br>
-    错题按年级分别保存在本机浏览器，换台设备不互通 · 可在设置中导出备份
+    错题按年级分别保存在本机浏览器，换台设备不互通 · 可在设置中导出备份<br>
+    💾 音频已缓存到本机，下次打开更快 · 可离线游玩
   </div>
 
   <div class="sitefoot">
@@ -331,7 +362,6 @@ body.dark .empty{color:#7A6B52}
   </div>
 </div></div>
 
-<!-- ★ 5.0 开局语音选择 / 设置界面 -->
 <div class="mask" id="mSetup"><div class="modal" style="max-width:520px">
   <div class="guide-em">🎙️</div>
   <div class="guide-hd" id="setupTitle">选择朗读方式</div>
@@ -340,7 +370,7 @@ body.dark .empty{color:#7A6B52}
   <label class="vopt" data-v="pack">
     <input type="radio" name="vsrc" value="pack" checked>
     <b>📦 音频包（推荐）</b>
-    <div class="d">使用网站内置的真人语音音频文件，音质最好、响应最快。开局会预下载本局音频，也可以随时取消。</div>
+    <div class="d">使用网站内置的真人语音音频文件，音质最好、响应最快。首次使用会预下载本局音频，之后自动使用本机缓存，也可以随时取消。</div>
   </label>
   <label class="vopt" data-v="tts">
     <input type="radio" name="vsrc" value="tts">
@@ -388,23 +418,32 @@ body.dark .empty{color:#7A6B52}
   <input type="file" id="fileImport" accept=".json,application/json" hidden>
 </div></div>
 
-<!-- ★ 5.0 更新提示弹窗 -->
+<div class="mask" id="mReport"><div class="modal" style="max-width:640px">
+  <h2>📊 学习报告</h2>
+  <div class="tip" id="reportTip"></div>
+  <div class="rsum" id="reportSum"></div>
+  <div class="rlist" id="reportList"></div>
+  <div class="mbtns">
+    <button class="btn ghost small" id="reportClear" style="color:var(--err);border-color:#F6CFC2">🗑 清空本年级报告</button>
+    <button class="btn" id="reportClose">关闭</button>
+  </div>
+</div></div>
+
 <div class="mask" id="mGuide"><div class="modal" style="max-width:480px">
   <div class="guide-em">🎉</div>
-  <div class="guide-hd">5.0 版本已上线</div>
-  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">语音方式选择与设置</b>、数据导入导出、暗黑模式，并修复了通关后可能白屏的问题。</div>
-  <div class="tip" style="margin-top:12px;color:var(--ink2)">加载音频时新增取消按钮（Esc 也可以），进度显示更详细 🎧</div>
+  <div class="guide-hd">5.1 版本已上线</div>
+  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">音频本机缓存</b>（第二次打开秒进）、<b>学习报告</b>、配对音效、离线可玩。</div>
+  <div class="tip" style="margin-top:12px;color:var(--ink2)">首次打开请允许缓存音频，之后即使断网也能正常朗读 🎧</div>
   <div class="tip" style="margin-top:16px;font-size:13px">💡 如有使用问题，欢迎通过页面底部的反馈邮箱告诉我们</div>
   <div class="mbtns">
     <button class="btn" id="guideOk">我知道了，开始游戏 ▶</button>
   </div>
 </div></div>
 
-<!-- ★ 开局音频加载弹窗（不可跳过；可取消，Esc 可取消，点空白不关闭） -->
 <div class="mask" id="mLoad"><div class="modal" style="max-width:400px;text-align:center">
   <div style="font-size:44px">🎧</div>
   <h2>加载中，请稍候</h2>
-  <div class="tip" id="loadTip">正在下载本局朗读音频，请稍等…</div>
+  <div class="tip" id="loadTip">正在准备本局朗读音频，请稍等…</div>
   <div class="loadbar"><i id="loadBarI"></i></div>
   <div class="tip" id="loadPct">0%</div>
   <div class="tip" id="loadItem" style="font-size:12px;color:#B9A489;margin-top:2px">准备中…</div>
@@ -413,7 +452,6 @@ body.dark .empty{color:#7A6B52}
   </div>
 </div></div>
 
-<!-- ★ 音频加载失败汇总（可截图反馈） -->
 <div class="mask" id="mFail"><div class="modal" style="max-width:520px">
   <div style="font-size:44px;text-align:center">⚠️</div>
   <h2>部分音频加载失败</h2>
@@ -458,6 +496,7 @@ const PAIR_N = 8;
 const LS = {
   wrong: g => 'hzpy_wrong_v2_' + g,
   used:  g => 'hzpy_used_v2_'  + g,
+  stats: g => 'hzpy_stats_v1_' + g,
   grade: 'hzpy_grade_v2',
   autoClose: 'hzpy_autoclose_v1',
   voice: 'hzpy_voice_v1',
@@ -469,10 +508,8 @@ const LS = {
   apiJPath: 'hzpy_apijpath_v1',
   dark: 'hzpy_dark_v1'
 };
-/* ★ Cookie 升到 v6：setup=是否已完成语音选择；guide=更新提示 */
-const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v6', guide: 'hzpy_guide_v6' };
+const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v7', guide: 'hzpy_guide_v7' };
 
-/* ★ 通关语音文案（音频包文件名，位于 audio/words/） */
 const PHRASE_WIN_OK    = '全部完成真棒';
 const PHRASE_WIN_PERFECT = '太厉害了全部答对';
 
@@ -481,7 +518,7 @@ const S = {
   pairs: [], cards: [], sel: [], matched: 0,
   score: 0, combo: 0, best: 0, wrong: [], lock: false,
   t0: 0, timer: null, onlyWrong: false, winShown: false,
-  firstRun: false
+  firstRun: false, pendingReportClear: false
 };
 const REVIEW = { served: new Set(), cleared: new Set() };
 
@@ -507,8 +544,10 @@ function getBook(g){ return readJSON(LS.wrong(g||S.grade), {}); }
 function saveBook(b, g){ localStorage.setItem(LS.wrong(g||S.grade), JSON.stringify(b)); }
 function getUsed(g){ return readJSON(LS.used(g||S.grade), []); }
 function saveUsed(a, g){ localStorage.setItem(LS.used(g||S.grade), JSON.stringify(a.slice(-4000))); }
+function getStats(g){ return readJSON(LS.stats(g||S.grade), {}); }
+function saveStats(o, g){ try{ localStorage.setItem(LS.stats(g||S.grade), JSON.stringify(o)); }catch(e){} }
 
-/* ---------- 语音来源（★ 5.0） ---------- */
+/* ---------- 语音来源 ---------- */
 function getVoiceSrc(){
   const v = localStorage.getItem(LS.voice);
   return (v === 'tts' || v === 'api') ? v : 'pack';
@@ -523,7 +562,6 @@ function getApiCfg(){
     jpath: (localStorage.getItem(LS.apiJPath) || '').trim()
   };
 }
-/* 模板 → 请求地址：有 {text} 就替换，没有就追加 ?text= */
 function buildApiUrl(text){
   const cfg = getApiCfg();
   let url = cfg.tpl;
@@ -537,11 +575,117 @@ function buildApiUrl(text){
   }
   return url;
 }
-/* JSON 响应 → 音频地址：按 a.b.0.c 形式取值 */
 function pickJPath(obj, path){
   try{
     return String(path).split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
   }catch(e){ return null; }
+}
+
+/* ================================================================
+ *  IndexedDB 音频持久化缓存（★ 5.1）
+ * ================================================================ */
+const IDB_NAME = 'hzpy-audio';
+const IDB_STORE = 'mp3';
+const IDB_MAX = 1500;
+let idbDb = null, idbBroken = false, idbCount = 0;
+
+function openIDB(){
+  if(idbDb) return Promise.resolve(idbDb);
+  if(idbBroken || !window.indexedDB) return Promise.reject(new Error('no-idb'));
+  return new Promise((res, rej) => {
+    let req;
+    try { req = indexedDB.open(IDB_NAME, 1); }
+    catch(e){ idbBroken = true; rej(e); return; }
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, {keyPath:'k'});
+    };
+    req.onsuccess = e => { idbDb = e.target.result; res(idbDb); };
+    req.onerror = e => { idbBroken = true; rej(e.target.error || new Error('idb-open-fail')); };
+    req.onblocked = () => { idbBroken = true; rej(new Error('idb-blocked')); };
+  });
+}
+function idbOp(mode, fn){
+  return openIDB().then(db => new Promise((res, rej) => {
+    let tx;
+    try { tx = db.transaction(IDB_STORE, mode); } catch(e){ rej(e); return; }
+    const st = tx.objectStore(IDB_STORE);
+    const r = fn(st);
+    if(r){
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error || new Error('idb-op-fail'));
+    }else{
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error || new Error('idb-tx-fail'));
+    }
+  }));
+}
+function idbGet(key){ return idbOp('readonly', st => st.get(key)).then(v => v || null).catch(() => null); }
+function idbPut(key, bytes){
+  return idbOp('readwrite', st => st.put({k:key, t:Date.now(), b:bytes})).then(() => {
+    idbCount++;
+    if(idbCount > IDB_MAX) idbTrim();
+  }).catch(() => {});
+}
+function idbDel(key){ return idbOp('readwrite', st => st.delete(key)).catch(() => {}); }
+function idbAll(){ return idbOp('readonly', st => st.getAll()).then(a => a || []).catch(() => []); }
+function idbClear(){ return idbOp('readwrite', st => st.clear()).catch(() => {}); }
+function idbTrim(){
+  return idbAll().then(all => {
+    idbCount = all.length;
+    if(all.length <= IDB_MAX) return;
+    all.sort((a,b) => (a.t||0) - (b.t||0));
+    const over = all.length - IDB_MAX;
+    for(let i=0;i<over;i++) idbDel(all[i].k);
+    idbCount = IDB_MAX;
+  }).catch(() => {});
+}
+
+/* 带超时 + 可外部取消的 fetch */
+function fetchWithTimeout(url, ms, extSignal){
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const state = { timedOut:false, cancelled:false };
+  let timer = null;
+  if(ctrl){
+    timer = setTimeout(() => { state.timedOut = true; ctrl.abort(); }, ms);
+    const onExt = () => { state.cancelled = true; ctrl.abort(); };
+    if(extSignal){
+      if(extSignal.aborted){ state.cancelled = true; ctrl.abort(); }
+      else if(extSignal.addEventListener) extSignal.addEventListener('abort', onExt);
+    }
+    const cleanup = () => {
+      clearTimeout(timer);
+      if(extSignal && extSignal.removeEventListener) extSignal.removeEventListener('abort', onExt);
+    };
+    return fetch(url, {signal: ctrl.signal})
+      .then(r => {
+        if(!r.ok){ const e = new Error('http-' + r.status); e.__ttsState = state; throw e; }
+        return r.arrayBuffer();
+      }, e => { if(!e.__ttsState) e.__ttsState = state; throw e; })
+      .then(v => { cleanup(); return v; }, e => { cleanup(); throw e; });
+  }
+  return fetch(url).then(r => {
+    if(!r.ok){ const e = new Error('http-' + r.status); e.__ttsState = state; throw e; }
+    return r.arrayBuffer();
+  }, e => { if(!e.__ttsState) e.__ttsState = state; throw e; });
+}
+
+/* 并发池 */
+function runPool(items, worker, limit){
+  const total = items.length;
+  if(!total) return Promise.resolve();
+  const n = Math.max(1, Math.min(limit || 4, total));
+  let idx = 0;
+  const runner = async () => {
+    while(true){
+      const i = idx++;
+      if(i >= total) return;
+      try { await worker(items[i], i); } catch(e){}
+    }
+  };
+  const ps = [];
+  for(let i=0;i<n;i++) ps.push(runner());
+  return Promise.all(ps);
 }
 
 /* ---------- 出题 ---------- */
@@ -648,33 +792,117 @@ function onTap(id){
 }
 
 function judge(){
-  const [a, b] = S.sel.map(id => S.cards.find(x => x.id === id));
+  const sel = S.sel.map(id => S.cards.find(x => x.id === id));
+  const a = sel[0], b = sel[1];
   const same = a.gi === b.gi && a.type !== b.type;
   if(same){
     S.lock = true;
     const p = S.pairs[a.gi];
-    [a,b].forEach(c => { c.done = true; el(c.id).classList.remove('sel'); el(c.id).classList.add('ok'); });
+    sel.forEach(c => { c.done = true; el(c.id).classList.remove('sel'); el(c.id).classList.add('ok'); });
+    sfxSuccess();
     setTimeout(() => {
-      [a,b].forEach(c => { const e = el(c.id); e.classList.remove('ok'); e.classList.add('hole'); e.innerHTML=''; });
+      sel.forEach(c => { const e = el(c.id); e.classList.remove('ok'); e.classList.add('hole'); e.innerHTML=''; });
     }, 420);
     S.sel = []; S.matched++; S.combo++;
     S.best = Math.max(S.best, S.combo);
     S.score += 10 + (S.combo - 1) * 2;
     if(getBook()[p.c]) REVIEW.cleared.add(p.c);
+    recordStat(p, true);
     updateHUD();
     showOk(p);
   }else{
     S.lock = true;
+    sfxError();
     setTimeout(() => { S.lock = false; }, 380);
-    [a,b].forEach(c => { const e = el(c.id); e.classList.add('bad'); setTimeout(()=>{ e.classList.remove('bad','sel'); }, 380); });
+    sel.forEach(c => { const e = el(c.id); e.classList.add('bad'); setTimeout(()=>{ e.classList.remove('bad','sel'); }, 380); });
     S.sel = []; S.combo = 0;
     S.score = Math.max(0, S.score - 4);
     const hc = (a.type==='h' ? a : (b.type==='h' ? b : a));
     const p = S.pairs[hc.gi];
     addWrong(p);
+    recordStat(p, false);
     updateHUD();
     toast('配对错啦', '「' + p.c + '」的读音是 ' + p.p + '，已存入错字库');
   }
+}
+
+/* ---------- 音效（★ 5.1，现场合成） ---------- */
+function sfxSuccess(){
+  const ctx = ensureCtx(); if(!ctx) return;
+  const t = ctx.currentTime + 0.01;
+  const notes = [[784, 0], [1046.5, 0.09]];
+  notes.forEach(pair => {
+    const f = pair[0], dt = pair[1];
+    try{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + dt);
+      g.gain.exponentialRampToValueAtTime(0.13, t + dt + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.17);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t + dt); o.stop(t + dt + 0.19);
+    }catch(e){}
+  });
+}
+function sfxError(){
+  const ctx = ensureCtx(); if(!ctx) return;
+  const t = ctx.currentTime + 0.01;
+  try{
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(233, t);
+    o.frequency.exponentialRampToValueAtTime(146, t + 0.2);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.1, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + 0.26);
+  }catch(e){}
+}
+
+/* ---------- 学习统计（★ 5.1） ---------- */
+function recordStat(p, ok){
+  try{
+    const st = getStats();
+    const o = st[p.c] || {n:0, ok:0, bad:0, t:0};
+    o.n++;
+    if(ok) o.ok++; else o.bad++;
+    o.p = p.p; o.w = p.w; o.t = Date.now();
+    st[p.c] = o;
+    saveStats(st);
+  }catch(e){}
+}
+function openReport(){
+  const st = getStats();
+  const items = Object.values(st);
+  const gname = (GRADES.find(g => g.k === S.grade) || {}).n;
+  const totalQ = items.reduce((s,x) => s + (x.n||0), 0);
+  const totalOk = items.reduce((s,x) => s + (x.ok||0), 0);
+  const rate = totalQ ? Math.round(totalOk / totalQ * 100) : 0;
+  const good = items.filter(x => x.n >= 2 && (x.ok / x.n) >= 0.8).length;
+  const weak = items.filter(x => x.n >= 2 && (x.ok / x.n) < 0.5).length;
+  $('#reportTip').textContent = '「' + gname + '」的学习记录，仅统计本机浏览器的练习数据';
+  $('#reportSum').innerHTML =
+    '<div class="s"><b>' + items.length + '</b><span>练习字数</span></div>' +
+    '<div class="s"><b>' + totalQ + '</b><span>总答题</span></div>' +
+    '<div class="s"><b>' + rate + '%</b><span>正确率</span></div>' +
+    '<div class="s"><b>' + good + '</b><span>已掌握</span></div>' +
+    '<div class="s"><b>' + weak + '</b><span>需加强</span></div>';
+  const list = items.slice().sort((a,b) => {
+    const ra = a.n ? a.ok/a.n : 1, rb = b.n ? b.ok/b.n : 1;
+    if(ra !== rb) return ra - rb;
+    return (b.bad||0) - (a.bad||0);
+  });
+  $('#reportList').innerHTML = list.length ? list.map(x => {
+    const r = x.n ? Math.round(x.ok / x.n * 100) : 0;
+    const cls = x.n < 2 ? '' : (r >= 80 ? ' good' : (r < 50 ? ' bad' : ''));
+    return '<div class="ritem' + cls + '"><div class="rc">' + x.c + '</div>' +
+      '<div class="rb"><div class="rt"><span>' + x.p + ' · ' + (x.w||'') + '</span>' +
+      '<span>' + r + '%　' + x.ok + '/' + x.n + ' 次</span></div>' +
+      '<div class="rbar"><i style="width:' + r + '%"></i></div></div></div>';
+  }).join('') : '<div class="empty" style="text-align:center;padding:24px">还没有练习记录，先玩一局吧！</div>';
+  $('#reportClear').style.display = items.length ? '' : 'none';
+  $('#mReport').classList.add('show');
 }
 
 function addWrong(p){
@@ -703,13 +931,11 @@ function showOk(p){
   });
 }
 
-/* ★ 弹窗朗读（5.0：非音频包模式走串行 speakItem，音频包模式无缝衔接） */
 function playOkSequence(p, onDone){
   const src = getVoiceSrc();
   const gen = ++audioGen;
   stopAudioNow();
 
-  /* 非「音频包」模式：串行播 单字 → 组词（speakItem 内部按来源处理） */
   if(src !== 'pack'){
     speakItem('char', p.c, null, () => {
       if(gen !== audioGen) return;
@@ -752,7 +978,6 @@ function playOkSequence(p, onDone){
       return;
     }
 
-    /* 老浏览器：串行 */
     speakItem('char', p.c, null, () => {
       if(gen !== audioGen) return;
       setTimeout(() => {
@@ -793,7 +1018,6 @@ function win(){
   fireworks();
 }
 
-/* ★ 5.0 修复白屏：关闭胜利弹窗后自动开新一局 */
 function dismissWinAndRestart(){
   $('#mWin').classList.remove('show');
   renderGrades();
@@ -828,10 +1052,8 @@ function openBook(){
 }
 
 /* ================================================================
- *  朗读系统（★ 5.0：支持 音频包 / 本地TTS / 第三方API 三种来源）
+ *  朗读系统（音频包 / 本地TTS / 第三方API）
  * ================================================================ */
-
-/* ---------- 进度条 ---------- */
 let ttsBarTimer = null, ttsBarHideTimer = null;
 function showTTSBar(){
   const bar = $('#ttsBar'), fill = $('#ttsBarI');
@@ -849,7 +1071,6 @@ function fullTTSBar(){
   ttsBarHideTimer = setTimeout(() => { bar.classList.remove('on'); fill.style.width = '0%'; }, 320);
 }
 
-/* ---------- 环境 ---------- */
 const USE_WA = !!(window.AudioContext || window.webkitAudioContext);
 let audioCtx = null;
 function ensureCtx(){
@@ -882,14 +1103,12 @@ function decodeAB(ctx, ab){
   });
 }
 
-/* ★ 降级提醒：每次会话最多提示 2 次，长显示时间 */
 let fallbackCount = 0;
 function notifyFallback(reason){
   if(fallbackCount >= 2) return;
   fallbackCount++;
   toast2('⚠️ 在线语音没成功，已改用本地语音', '原因：' + reason + '（可在 ⚙️ 设置里更换朗读方式）');
 }
-/* 长 toast：5 秒，与普通 1.4 秒的区分开 */
 let toast2Timer = null;
 function toast2(t, s){
   const box = $('#toast');
@@ -899,7 +1118,6 @@ function toast2(t, s){
   toast2Timer = setTimeout(() => box.classList.remove('show'), 5000);
 }
 
-/* ---------- 会话令牌 ---------- */
 let audioGen = 0;
 let stopLocalFn = null;
 let activeSources = [];
@@ -917,14 +1135,12 @@ function stopAudioNow(){
 }
 function stopAllAudio(){ audioGen++; stopAudioNow(); }
 
-/* ---------- 音频缓存 ---------- */
 const MAX_CACHE = 400;
 const decodedBuf = new Map();
 const blobUrls   = new Map();
 const packMissing = new Set();
 const packLoading = new Map();
 const badPack = [];
-/* ★ 网络阶段 30 秒、解码阶段 15 秒分开计时 */
 const NET_TIMEOUT = 30000;
 const DEC_TIMEOUT = 15000;
 
@@ -949,93 +1165,106 @@ function trimBlobs(){
   keys.forEach(k => { try{ URL.revokeObjectURL(blobUrls.get(k)); }catch(e){} blobUrls.delete(k); });
 }
 
-/* ★ 单条音频下载：网络/解码分开超时；仅 404 永久跳过，其它失败下局可重试 */
-function preloadAudio(kind, text){
+/* 取音频字节：先查 IndexedDB，再走网络；网络结果写回 IndexedDB */
+function loadAudioBytes(kind, text, signal){
+  const key = packKey(kind, text);
+  return idbGet(key).then(rec => {
+    if(rec && rec.b && rec.b.byteLength){
+      const u8 = rec.b;
+      return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+    }
+    return fetchWithTimeout(packUrl(kind, text), NET_TIMEOUT, signal)
+      .then(ab => {
+        try{ idbPut(key, new Uint8Array(ab)); idbTrim(); }catch(e){}
+        return ab;
+      });
+  });
+}
+
+/* 解码并放入内存缓存 */
+function decodeToBuffer(kind, text, ab){
+  const key = packKey(kind, text);
+  if(USE_WA){
+    return decodeAB(ensureCtx(), ab).then(buf => {
+      decodedBuf.set(key, buf); trimDecoded();
+      return true;
+    });
+  }
+  blobUrls.set(key, URL.createObjectURL(new Blob([ab], {type:'audio/mpeg'})));
+  trimBlobs();
+  return Promise.resolve(true);
+}
+
+/* 单条音频准备：IDB 缓存 → 网络 → 解码 */
+function preloadAudio(kind, text, opt){
   if(!text) return Promise.resolve(false);
   if(kind === 'char' && !isHanzi(text)) return Promise.resolve(false);
   const key = packKey(kind, text);
   if(decodedBuf.has(key) || blobUrls.has(key)) return Promise.resolve(true);
   if(packMissing.has(key)) return Promise.resolve(false);
   if(packLoading.has(key)) return packLoading.get(key);
-
-  let netTimer = null, decTimer = null;
-  const fail = (reason, permanent) => {
-    clearTimeout(netTimer); clearTimeout(decTimer);
-    if(permanent) packMissing.add(key);
-    if(!badPack.some(x => x.kind === kind && x.text === text)){
-      badPack.push({ kind, text, reason });
-    }
-    packLoading.delete(key);
-  };
-
-  const pr = new Promise(resolve => {
-    netTimer = setTimeout(() => {
-      fail('网络超时 30 秒', false);
-      resolve(false);
-    }, NET_TIMEOUT);
-
-    fetch(packUrl(kind, text))
-      .then(r => {
-        if(!r.ok) throw new Error('http-' + r.status);
-        return r.arrayBuffer();
-      })
-      .then(ab => {
-        clearTimeout(netTimer);
-        decTimer = setTimeout(() => {
-          fail('解码超时 15 秒', false);
-          resolve(false);
-        }, DEC_TIMEOUT);
-
-        if(USE_WA){
-          return decodeAB(ensureCtx(), ab).then(buf => {
-            decodedBuf.set(key, buf); trimDecoded();
-          });
-        }
-        blobUrls.set(key, URL.createObjectURL(new Blob([ab], { type:'audio/mpeg' })));
-        trimBlobs();
-      })
-      .then(() => {
-        clearTimeout(netTimer); clearTimeout(decTimer);
-        packLoading.delete(key);
-        resolve(true);
-      })
-      .catch(err => {
-        const msg = String((err && err.message) || err);
-        fail(msg, msg.indexOf('404') >= 0);
-        resolve(false);
+  const signal = (opt && opt.signal) || null;
+  let decTimer = null;
+  const pr = (async () => {
+    try{
+      const ab = await loadAudioBytes(kind, text, signal);
+      const decP = decodeToBuffer(kind, text, ab);
+      const guard = new Promise((res, rej) => {
+        decTimer = setTimeout(() => rej(new Error('解码超时 15 秒')), DEC_TIMEOUT);
       });
-  });
-
+      await Promise.race([decP, guard]);
+      clearTimeout(decTimer); decTimer = null;
+      packLoading.delete(key);
+      return true;
+    }catch(err){
+      clearTimeout(decTimer); decTimer = null;
+      const st = err && err.__ttsState;
+      let msg = String((err && err.message) || err);
+      if(st && st.cancelled){ packLoading.delete(key); return false; }
+      if(st && st.timedOut) msg = '网络超时 30 秒';
+      else if(err && err.name === 'AbortError') msg = '已取消';
+      if(msg.indexOf('404') >= 0) packMissing.add(key);
+      if(!badPack.some(x => x.kind === kind && x.text === text)){
+        badPack.push({ kind, text, reason: msg || '加载失败' });
+      }
+      packLoading.delete(key);
+      return false;
+    }
+  })();
   packLoading.set(key, pr);
   return pr;
 }
 
-/* ★ 开局音频下载弹窗：详细进度 + 可取消（Esc/按钮），点空白不关闭 */
+/* 开局音频准备弹窗：真实进度 + 并发限流(4) + 取消 */
 let loadCancelled = false;
+let loadAbort = null;
 function preloadRoundWithModal(pairs){
-  if(getVoiceSrc() !== 'pack') return;   /* 非音频包模式无需预下载 */
+  if(getVoiceSrc() !== 'pack') return;
   badPack.length = 0;
   loadCancelled = false;
+  if(loadAbort){ try{ loadAbort.abort(); }catch(e){} loadAbort = null; }
+  loadAbort = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const signal = loadAbort ? loadAbort.signal : null;
 
   const list = [], seen = new Set();
   pairs.forEach(p => {
-    [['char', p.c], ['word', p.w]].forEach(([k, t]) => {
+    [['char', p.c], ['word', p.w]].forEach(pair => {
+      const k = pair[0], t = pair[1];
       if(!t || (k === 'char' && !isHanzi(t))) return;
       const key = packKey(k, t);
       if(seen.has(key)) return;
-      seen.add(key);
-      list.push([k, t]);
+      seen.add(key); list.push([k, t]);
     });
   });
-  const todo = list.filter(([k, t]) => {
-    const key = packKey(k, t);
+  const todo = list.filter(pair => {
+    const key = packKey(pair[0], pair[1]);
     return !(decodedBuf.has(key) || blobUrls.has(key) || packMissing.has(key));
   });
   if(!todo.length) return;
 
   const mask = $('#mLoad');
   mask.classList.add('show');
-  $('#loadTip').textContent = '正在下载本局朗读音频（共 ' + todo.length + ' 个）';
+  $('#loadTip').textContent = '正在准备本局朗读音频（共 ' + todo.length + ' 个）';
   $('#loadItem').textContent = '准备中…';
   let done = 0;
   const total = todo.length;
@@ -1045,34 +1274,32 @@ function preloadRoundWithModal(pairs){
     $('#loadPct').textContent = pct + '%（' + done + '/' + total + '）';
   };
   update();
-  todo.forEach(([k, t]) => {
+  runPool(todo, async (item) => {
+    const k = item[0], t = item[1];
+    if(loadCancelled) return;
     $('#loadItem').textContent = '当前：' + (k === 'char' ? '单字' : '组词') + '「' + t + '」';
-    preloadAudio(k, t).then(ok => {
+    const ok = await preloadAudio(k, t, {signal: signal});
+    if(loadCancelled) return;
+    done++;
+    update();
+    $('#loadItem').textContent = (ok ? '已就绪：「' : '已跳过：「') + t + '」（' + done + '/' + total + '）';
+  }, 4).then(() => {
+    if(loadCancelled) return;
+    $('#loadTip').textContent = badPack.length ? '准备完成（部分失败）' : '准备完成，开始游戏！';
+    setTimeout(() => {
       if(loadCancelled) return;
-      done++;
-      update();
-      $('#loadItem').textContent = ok
-        ? '已下载：「' + t + '」（' + done + '/' + total + '）'
-        : '已跳过：「' + t + '」（' + done + '/' + total + '）';
-      if(done >= total){
-        $('#loadTip').textContent = badPack.length ? '下载完成（部分失败）' : '下载完成，开始游戏！';
-        setTimeout(() => {
-          if(loadCancelled) return;
-          mask.classList.remove('show');
-          showLoadFail();
-        }, 260);
-      }
-    });
+      mask.classList.remove('show');
+      showLoadFail();
+    }, 240);
   });
 }
-/* ★ 取消加载：关弹窗，音频改为使用时现取，失败自动降级 */
 function cancelLoad(){
   loadCancelled = true;
+  if(loadAbort){ try{ loadAbort.abort(); }catch(e){} loadAbort = null; }
   $('#mLoad').classList.remove('show');
   toast('已取消下载', '音频将在使用时现取，失败自动换本地语音');
 }
 
-/* ★ 加载失败汇总弹窗（可截图发给开发者） */
 function showLoadFail(){
   if(!badPack.length) return;
   const lines = badPack.map(x =>
@@ -1085,7 +1312,6 @@ function showLoadFail(){
   $('#mFail').classList.add('show');
 }
 
-/* ---------- 本地 TTS 预热 ---------- */
 let ttsWarmed = false;
 function warmUpTTS(){
   if(ttsWarmed || !window.speechSynthesis) return;
@@ -1098,7 +1324,6 @@ function warmUpTTS(){
   }catch(e){}
 }
 
-/* ---------- Web Audio：播放 AudioBuffer ---------- */
 function playBuffer(buf, key, cardId, onDone, gen, when){
   const ctx = ensureCtx();
   if(!ctx || !buf){ if(gen === audioGen) onDone && onDone(); return; }
@@ -1134,7 +1359,6 @@ function playBuffer(buf, key, cardId, onDone, gen, when){
   }, waitMs + dur * 1000 + 3000);
 }
 
-/* ---------- <audio> 元素播放（老浏览器 / 第三方API） ---------- */
 function playElement(url, key, cardId, onDone, gen){
   const a = new Audio();
   a.preload = 'auto';
@@ -1156,21 +1380,18 @@ function playElement(url, key, cardId, onDone, gen){
   setTimeout(() => { if(!settled){ settled = true; cleanup(); setPlayingCard(null); fullTTSBar(); if(gen === audioGen) onDone && onDone(); } }, 15000);
 }
 
-/* ---------- 统一入口（★ 5.0：按语音来源分发） ---------- */
 function speakItem(kind, text, cardId, onEndSeq, genIn){
   kind = kind || 'char';
   const src = getVoiceSrc();
   const gen = (genIn != null) ? genIn : audioGen;
   const done = () => { if(gen === audioGen) onEndSeq && onEndSeq(); };
 
-  /* 本地语音：直接 TTS（无降级，不提示） */
   if(src === 'tts' || !text){
     stopAudioNow();
     speakLocalTTS(text, done, cardId, gen);
     return;
   }
 
-  /* 第三方语音 API（进阶）：失败降级本地 TTS 并提示 */
   if(src === 'api'){
     stopAudioNow();
     const cfg = getApiCfg();
@@ -1209,7 +1430,6 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
     return;
   }
 
-  /* 音频包（默认）：现取失败降级本地 TTS 并提示 */
   stopAudioNow();
   const key = packKey(kind, text);
 
@@ -1222,8 +1442,7 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
   }
 
   setPlayingCard(cardId); showTTSBar();
-  fetch(packUrl(kind, text))
-    .then(r => { if(!r.ok) throw new Error('http-' + r.status); return r.arrayBuffer(); })
+  loadAudioBytes(kind, text, null)
     .then(ab => {
       if(gen !== audioGen) return;
       if(USE_WA){
@@ -1246,7 +1465,6 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
     });
 }
 
-/* ---------- 本地 TTS（兜底） ---------- */
 function speakLocalTTS(txt, onEndSeq, cardId, genIn){
   const gen = (genIn != null) ? genIn : audioGen;
   if(!window.speechSynthesis || !txt){ if(gen === audioGen && onEndSeq) onEndSeq(); return; }
@@ -1285,12 +1503,11 @@ function speakLocalTTS(txt, onEndSeq, cardId, genIn){
   }catch(e){ setPlayingCard(null); fullTTSBar(); if(gen === audioGen && onEndSeq) onEndSeq(); }
 }
 
-/* ---------- 语音引擎 ---------- */
 let voice = null;
 function initVoice(){
   if(!window.speechSynthesis) return;
   const pick = () => {
-    const vs = speechSynthesis.getVoices() || [];
+    const vs = speechSpeechVoices();
     voice = vs.find(v => /zh[-_]CN|Chinese|中文|普通话/i.test(v.lang + v.name)) ||
             vs.find(v => /^zh/i.test(v.lang)) || null;
   };
@@ -1299,8 +1516,10 @@ function initVoice(){
   setTimeout(pick, 800);
   setTimeout(pick, 2000);
 }
+function speechSpeechVoices(){
+  try{ return speechSynthesis.getVoices() || []; }catch(e){ return []; }
+}
 
-/* ---------- 烟花 ---------- */
 let fwRaf = null;
 function fireworks(){
   if(fwRaf) cancelAnimationFrame(fwRaf);
@@ -1336,7 +1555,6 @@ function fireworks(){
   })();
 }
 
-/* ---------- 年级切换 ---------- */
 function renderGrades(){
   const box = $('#grades');
   box.querySelectorAll('.gd').forEach(e => e.remove());
@@ -1357,7 +1575,6 @@ function renderGrades(){
   $('#g1tip').classList.toggle('show', S.grade === '1');
 }
 
-/* ============== 暗黑模式（★ 5.0） ============== */
 const mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 function applyDark(){
   const mode = localStorage.getItem(LS.dark) || 'auto';
@@ -1366,7 +1583,6 @@ function applyDark(){
 }
 if(mqDark && mqDark.addEventListener) mqDark.addEventListener('change', applyDark);
 
-/* ============== 语音选择 / 设置（★ 5.0） ============== */
 function syncSetupUI(){
   const cur = getVoiceSrc();
   document.querySelectorAll('.vopt').forEach(o => {
@@ -1420,11 +1636,11 @@ function saveSetup(){
   }
 }
 
-/* ---------- 数据导入 / 导出（★ 5.0） ---------- */
-const DATA_KEYS = ['hzpy_grade_v2','hzpy_autoclose_v1','hzpy_dark_v1',
+const DATA_KEYS = ['hzpy_grade_v2','hzpy_autoclose_v1','hzpy_voice_v1','hzpy_dark_v1',
   'hzpy_apibase_v1','hzpy_apikey_v1','hzpy_apikeyin_v1','hzpy_apikeyname_v1','hzpy_apiresp_v1','hzpy_apijpath_v1',
   'hzpy_wrong_v2_1','hzpy_wrong_v2_2','hzpy_wrong_v2_3','hzpy_wrong_v2_4','hzpy_wrong_v2_5','hzpy_wrong_v2_6','hzpy_wrong_v2_hell',
-  'hzpy_used_v2_1','hzpy_used_v2_2','hzpy_used_v2_3','hzpy_used_v2_4','hzpy_used_v2_5','hzpy_used_v2_6','hzpy_used_v2_hell'];
+  'hzpy_used_v2_1','hzpy_used_v2_2','hzpy_used_v2_3','hzpy_used_v2_4','hzpy_used_v2_5','hzpy_used_v2_6','hzpy_used_v2_hell',
+  'hzpy_stats_v1_1','hzpy_stats_v1_2','hzpy_stats_v1_3','hzpy_stats_v1_4','hzpy_stats_v1_5','hzpy_stats_v1_6','hzpy_stats_v1_hell'];
 function exportData(){
   const data = {};
   DATA_KEYS.forEach(k => {
@@ -1464,9 +1680,8 @@ function importData(file){
   fr.readAsText(file);
 }
 
-/* ============== 横幅通知 ============== */
 const NOTICE_ITEMS = [
-  {em:'🚀', t:'5.0 版本已上线：语音方式自由选择、数据可导入导出、暗黑模式！'},
+  {em:'🚀', t:'5.1 版本已上线：音频本机缓存、学习报告、配对音效、离线可玩！'},
   {em:'🛠️', t:'如有使用问题，欢迎通过页面底部的反馈邮箱反馈。'}
 ];
 function initNotify(){
@@ -1486,7 +1701,6 @@ function initNotify(){
   $('#notifyX').addEventListener('click', () => { box.classList.remove('on'); ckSet(CK.banner, '1'); });
 }
 
-/* ============== 5.0 更新提示弹窗 ============== */
 function initGuide(){
   if(ckGet(CK.guide)) return;
   setTimeout(() => $('#mGuide').classList.add('show'), 320);
@@ -1498,8 +1712,17 @@ $('#btnReplay').addEventListener('click', () => { stopAllAudio(); newGame(true);
 $('#btnReset').addEventListener('click', () => { stopAllAudio(); S.best = 0; newGame(false); toast('已重置','分数清零，重新开始'); });
 $('#btnBook').addEventListener('click', openBook);
 $('#btnSettings').addEventListener('click', () => { stopAllAudio(); openSetup(false); });
+$('#btnReport').addEventListener('click', () => { stopAllAudio(); openReport(); });
+$('#reportClose').addEventListener('click', () => $('#mReport').classList.remove('show'));
+$('#mReport').addEventListener('click', e => { if(e.target.id === 'mReport') $('#mReport').classList.remove('show'); });
+$('#reportClear').addEventListener('click', () => {
+  const g = (GRADES.find(x => x.k === S.grade) || {}).n;
+  $('#askT').textContent = '清空「' + g + '」学习报告？';
+  $('#askS').textContent = '本年级的正确率统计将被删除，无法恢复';
+  S.pendingReportClear = true;
+  $('#mAsk').classList.add('show');
+});
 
-/* 语音选择界面 */
 $('#setupSave').addEventListener('click', saveSetup);
 document.querySelectorAll('.vopt').forEach(o => {
   o.addEventListener('click', () => {
@@ -1517,7 +1740,6 @@ $('#fileImport').addEventListener('change', e => {
   e.target.value = '';
 });
 
-/* 加载弹窗：取消按钮；点空白不关闭 */
 $('#loadCancel').addEventListener('click', cancelLoad);
 
 function renderMute(){
@@ -1534,7 +1756,6 @@ renderMute();
 
 $('#bookClose').addEventListener('click', () => {
   $('#mBook').classList.remove('show');
-  /* ★ 5.0 修复：通关状态下从错字库返回，重新显示胜利弹窗而不是白屏 */
   if(S.winShown && S.matched >= PAIR_N && !$('#mWin').classList.contains('show')){
     $('#mWin').classList.add('show');
   }
@@ -1547,10 +1768,19 @@ $('#bookClear').addEventListener('click', () => {
   const g = (GRADES.find(x=>x.k===S.grade)||{}).n;
   $('#askT').textContent = '清空「' + g + '」错字库？';
   $('#askS').textContent = '共 ' + Object.keys(getBook()).length + ' 个字，清空后无法恢复';
+  S.pendingReportClear = false;
   $('#mAsk').classList.add('show');
 });
-$('#askNo').addEventListener('click', () => $('#mAsk').classList.remove('show'));
+$('#askNo').addEventListener('click', () => { S.pendingReportClear = false; $('#mAsk').classList.remove('show'); });
 $('#askYes').addEventListener('click', () => {
+  if(S.pendingReportClear){
+    S.pendingReportClear = false;
+    saveStats({});
+    $('#mAsk').classList.remove('show');
+    openReport();
+    toast('已清空', '学习报告已重置');
+    return;
+  }
   saveBook({}); $('#mAsk').classList.remove('show'); openBook(); renderGrades();
   toast('已清空','错字库空空如也');
 });
@@ -1559,13 +1789,12 @@ $('#okSpeak').addEventListener('click', () => {
   const p = {c: $('#okC').textContent, w: $('#okW').textContent};
   playOkSequence(p, () => { if($('#autoClose').checked) closeOk(); });
 });
-$('#mOk').addEventListener('click', e => { if(e.target.id === 'mOk'){ stopAllAudio(); closeOk(); } });
+$('#mOk').addEventListener('click', e => { if(e.target.id === 'mOk'){ stopAudioNow(); closeOk(); } });
 $('#autoClose').addEventListener('change', () => {
   localStorage.setItem(LS.autoClose, $('#autoClose').checked ? '1' : '0');
 });
 $('#autoClose').checked = localStorage.getItem(LS.autoClose) === '1';
 
-/* ★ 5.0 修复：胜利弹窗关掉后自动开新一局（点「再来一局」/点背景） */
 $('#winAgain').addEventListener('click', dismissWinAndRestart);
 $('#winBook').addEventListener('click', () => { $('#mWin').classList.remove('show'); openBook(); });
 $('#mWin').addEventListener('click', e => { if(e.target.id === 'mWin') dismissWinAndRestart(); });
@@ -1580,7 +1809,6 @@ $('#mBook').addEventListener('click', e => {
 });
 $('#mGuide').addEventListener('click', e => { if(e.target.id === 'mGuide'){ $('#mGuide').classList.remove('show'); ckSet(CK.guide,'1'); } });
 
-/* ★ 失败弹窗：复制详情 / 继续游戏 */
 $('#failOk').addEventListener('click', () => $('#mFail').classList.remove('show'));
 $('#failCopy').addEventListener('click', () => {
   const txt = $('#failList').textContent + '\n\n文件路径：\n' + $('#failUrl').textContent +
@@ -1592,7 +1820,6 @@ $('#failCopy').addEventListener('click', () => {
 });
 $('#mFail').addEventListener('click', e => { if(e.target.id === 'mFail') $('#mFail').classList.remove('show'); });
 
-/* ★ Esc：加载中→取消加载；其它弹窗→关闭；胜利弹窗被关→自动开新一局（加载弹窗点空白不关闭） */
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
   if($('#mLoad').classList.contains('show')){ cancelLoad(); return; }
@@ -1602,8 +1829,8 @@ document.addEventListener('keydown', e => {
   if(S.winShown && S.matched >= PAIR_N){ $('#mWin').classList.add('show'); }
 });
 
-/* ---------- 启动（★ 5.0：首次打开先选语音方式，选完才出题） ---------- */
-initVoice(); applyDark(); renderGrades();
+/* ---------- 启动 ---------- */
+initVoice(); applyDark(); renderGrades(); updateOnline();
 if(ckGet(CK.setup)){
   newGame(false);
   initNotify(); initGuide();
@@ -1611,7 +1838,12 @@ if(ckGet(CK.setup)){
   openSetup(true);
 }
 
-/* 首次交互：解锁 Web Audio + 预热本地 TTS */
+function updateOnline(){
+  $('#offBar').classList.toggle('on', !navigator.onLine);
+}
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+
 ['pointerdown','touchstart','keydown'].forEach(ev => {
   document.addEventListener(ev, function once(){
     document.removeEventListener(ev, once);
@@ -1620,7 +1852,13 @@ if(ckGet(CK.setup)){
   }, { passive:true });
 });
 
-/* ---------- 页脚：邮箱复制 / 赞助 ---------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+/* ---------- 页脚 ---------- */
 function copyText(t){
   if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
     return navigator.clipboard.writeText(t);

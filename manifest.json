@@ -1,0 +1,16 @@
+{
+  "name": "汉字拼音配对消消乐",
+  "short_name": "拼音消消乐",
+  "description": "人教部编版 1—6 年级生字表 · 点字配音 · 配对消除",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF7E9",
+  "theme_color": "#FF9E2C",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
