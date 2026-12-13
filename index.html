@@ -110,7 +110,6 @@ body.hell .card.playing{border-color:var(--hell);box-shadow:0 0 0 5px rgba(226,6
 .empty{color:#B9A489;font-size:14px;padding:4px 2px}
 .mask{position:fixed;inset:0;background:rgba(70,50,25,.42);display:none;place-items:center;z-index:60;padding:20px;backdrop-filter:blur(2px)}
 .mask.show{display:grid}
-/* ★ 弹窗层级：确认弹窗必须压住数据面板等父级；进度类弹窗压住普通面板；toast 最顶层 */
 #mAsk{z-index:110}
 #mDl{z-index:105}
 #mLoad{z-index:105}
@@ -278,7 +277,7 @@ body.dark .modebox .d{color:#A89878}
       <div class="logo">字</div>
       <div>
         <h1>汉字拼音配对消消乐</h1>
-        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.2.1</div>
+        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.2.2</div>
       </div>
     </div>
     <div class="tools">
@@ -450,7 +449,7 @@ body.dark .modebox .d{color:#A89878}
 
   <div class="modebox">
     <div style="font-weight:700;font-size:15px">⬇️ 音频包全量下载</div>
-    <div class="d">把字库里所有单字、组词和通关语音下载到本机。只下载缺少的部分，已缓存的自动跳过。</div>
+    <div class="d">把字库里所有单字、组词和通关语音下载到本机。只下载缺少的部分，已缓存的自动跳过；下载失败可「重试失败」。</div>
     <div class="dlrow">
       <button class="btn" id="btnDlAll">⬇️ 全量下载</button>
       <button class="btn ghost" id="btnDlClear">🗑 清空缓存</button>
@@ -471,8 +470,13 @@ body.dark .modebox .d{color:#A89878}
   <div class="loadbar"><i id="dlBarI"></i></div>
   <div class="tip" id="dlPct">0%</div>
   <div class="tip" id="dlStat2" style="font-size:12px;color:#B9A489;margin-top:4px">—</div>
-  <div class="mbtns">
+  <div class="mbtns" id="dlBtns">
     <button class="btn ghost small" id="dlStop">✕ 停止下载</button>
+  </div>
+  <div class="mbtns" id="dlDoneBar" style="display:none;justify-content:center;margin-top:12px">
+    <button class="btn ghost small" id="dlRetry">↻ 重试失败</button>
+    <button class="btn ghost small" id="dlCopy">📋 复制失败详情</button>
+    <button class="btn ghost small" id="dlDoneClose">✕ 关闭</button>
   </div>
 </div></div>
 
@@ -489,8 +493,8 @@ body.dark .modebox .d{color:#A89878}
 
 <div class="mask" id="mGuide"><div class="modal" style="max-width:480px">
   <div class="guide-em">🎉</div>
-  <div class="guide-hd">5.2.1 版本已上线</div>
-  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">离线模式完整化</b>——全量缓存不再被数量上限裁剪，数据面板显示缓存就绪度，开局不再重复弹加载框。</div>
+  <div class="guide-hd">5.2.2 版本已上线</div>
+  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">下载管理强化</b>——支持停止、失败重试、失败详情复制，并修复了按 Esc 后棋盘无响应等问题。</div>
   <div class="tip" style="margin-top:12px;color:var(--ink2)">点左上角「☁️ 数据」→ 全量下载 → 切「仅离线」，即可完全离线使用 ☁️</div>
   <div class="tip" style="margin-top:16px;font-size:13px">💡 如有使用问题，欢迎通过页面底部的反馈邮箱告诉我们</div>
   <div class="mbtns">
@@ -567,7 +571,7 @@ const LS = {
   dark: 'hzpy_dark_v1',
   dataMode: 'hzpy_datamode_v1'
 };
-const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v9', guide: 'hzpy_guide_v9' };
+const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v10', guide: 'hzpy_guide_v10' };
 
 const PHRASE_WIN_OK    = '全部完成真棒';
 const PHRASE_WIN_PERFECT = '太厉害了全部答对';
@@ -648,8 +652,6 @@ function pickJPath(obj, path){
 
 /* ================================================================
  *  IndexedDB 音频持久化缓存
- *  ★ IDB_MAX 提高到 12000：字库全量约 5000 个文件，
- *    旧值 1500 会在全量下载时边下边删，导致离线不可用
  * ================================================================ */
 const IDB_NAME = 'hzpy-audio';
 const IDB_STORE = 'mp3';
@@ -1329,7 +1331,8 @@ function preloadAudio(kind, text, opt){
   return pr;
 }
 
-/* ★ 开局音频准备弹窗：先查 IDB，本机已有的不弹窗（离线/自动模式） */
+/* ★ 开局音频准备弹窗：loadGen 令牌防竞态 + 先查 IDB */
+let loadGen = 0;
 let loadCancelled = false;
 let loadAbort = null;
 async function preloadRoundWithModal(pairs){
@@ -1339,6 +1342,7 @@ async function preloadRoundWithModal(pairs){
   if(loadAbort){ try{ loadAbort.abort(); }catch(e){} loadAbort = null; }
   loadAbort = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   const signal = loadAbort ? loadAbort.signal : null;
+  const myGen = ++loadGen;
 
   const list = [], seen = new Set();
   pairs.forEach(p => {
@@ -1351,7 +1355,6 @@ async function preloadRoundWithModal(pairs){
     });
   });
 
-  /* ★ 先异步查一次 IDB：本机已有的不进弹窗，避免重复「加载中」 */
   const mode = getDataMode();
   const idbSet = new Set(mode === 'online' ? [] : await idbKeys());
   const todo = list.filter(item => {
@@ -1361,6 +1364,7 @@ async function preloadRoundWithModal(pairs){
     return true;
   });
   if(!todo.length) return;
+  if(myGen !== loadGen) return;   /* 等待 IDB 期间被更新的局取代 */
 
   const mask = $('#mLoad');
   mask.classList.add('show');
@@ -1379,19 +1383,19 @@ async function preloadRoundWithModal(pairs){
   };
   update();
   runPool(todo, async (item) => {
+    if(myGen !== loadGen || loadCancelled) return;
     const k = item[0], t = item[1];
-    if(loadCancelled) return;
     $('#loadItem').textContent = '当前：' + (k === 'char' ? '单字' : '组词') + '「' + t + '」';
     const ok = await preloadAudio(k, t, {signal: signal});
-    if(loadCancelled) return;
+    if(myGen !== loadGen || loadCancelled) return;
     done++;
     update();
     $('#loadItem').textContent = (ok ? '已就绪：「' : '已跳过：「') + t + '」（' + done + '/' + total + '）';
   }, 4).then(() => {
-    if(loadCancelled) return;
+    if(myGen !== loadGen || loadCancelled) return;   /* 旧局收尾不再碰新弹窗 */
     $('#loadTip').textContent = badPack.length ? '准备完成（部分失败）' : '准备完成，开始游戏！';
     setTimeout(() => {
-      if(loadCancelled) return;
+      if(myGen !== loadGen || loadCancelled) return;
       mask.classList.remove('show');
       showLoadFail();
     }, 240);
@@ -1789,7 +1793,7 @@ function importData(file){
 
 /* ============== 横幅通知 ============== */
 const NOTICE_ITEMS = [
-  {em:'📴', t:'离线模式已完整化：全量缓存不再被数量上限裁剪，开局不再重复弹加载框！'},
+  {em:'⬇️', t:'下载管理强化：支持停止、失败重试、失败详情复制，按 Esc 也不再卡死棋盘！'},
   {em:'🛠️', t:'如有使用问题，欢迎通过页面底部的反馈邮箱反馈。'}
 ];
 function initNotify(){
@@ -1816,7 +1820,7 @@ function initGuide(){
 }
 
 /* ================================================================
- *  数据源与全量下载（★ 5.2.1：就绪度统计 + 增量补齐）
+ *  数据源与全量下载（★ v5.2.2：停止/重试/防重入/失败清单）
  * ================================================================ */
 function collectAllAudioKeys(){
   const set = new Set();
@@ -1833,14 +1837,12 @@ function collectAllAudioKeys(){
   set.add(packKey('word', PHRASE_WIN_PERFECT));
   return Array.from(set);
 }
-/* key → {key, kind, text, url} */
 function keyToItem(k){
   const i = k.indexOf(':');
   const kind = k.slice(0, i);
   const text = k.slice(i + 1);
   return { key:k, kind:kind, text:text, url:packUrl(kind, text) };
 }
-/* 就绪度：字库共需 vs 本机已有 */
 function audioReadiness(idbKeysArr){
   const need = collectAllAudioKeys();
   const haveSet = new Set(idbKeysArr);
@@ -1869,7 +1871,7 @@ function openDataPanel(){
       : '✅ 全部已缓存，无需下载';
   });
 }
-function applyDataMode(){
+async function applyDataMode(){
   const mode = $('#modeSel').value;
   localStorage.setItem(LS.dataMode, mode);
   const names = {
@@ -1877,8 +1879,29 @@ function applyDataMode(){
     online:'仅在线（每次联网获取）',
     offline:'仅离线（只用本机缓存，不联网）'
   };
-  toast('已切换', names[mode] || mode);
+  /* 切到仅离线时：缓存不足则提醒先全量下载 */
+  if(mode === 'offline'){
+    try{
+      const keys = await idbKeys();
+      const r = audioReadiness(keys);
+      if(r.missing.length > 200){
+        toast('缓存不足', '还缺 ' + r.missing.length + ' 个音频，建议先全量下载再切离线');
+      }else{
+        toast('已切换', names[mode] || mode);
+      }
+    }catch(e){
+      toast('已切换', names[mode] || mode);
+    }
+  }else{
+    toast('已切换', names[mode] || mode);
+  }
   openDataPanel();
+}
+/* 格式化时长 */
+function fmtDur(sec){
+  if(sec < 60) return Math.round(sec) + ' 秒';
+  const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+  return m + ' 分 ' + s + ' 秒';
 }
 let dlAbort = null, dlState = null;
 function updateDlUI(){
@@ -1889,9 +1912,10 @@ function updateDlUI(){
   $('#dlPct').textContent = pct + '%（' + s.done + '/' + s.total + '）';
   const el = (Date.now() - s.t0) / 1000;
   const kb = el > 0 ? (s.bytes / 1024 / el).toFixed(0) : '0';
-  const eta = s.done > 0 ? Math.ceil((s.total - s.done) * el / s.done / 60) : 0;
+  const eta = s.done > 0 ? Math.ceil((s.total - s.done) * el / s.done) : 0;
   const info = '成功 ' + s.ok + ' · 失败 ' + s.fail + ' · ' + kb + ' KB/s' +
-    (eta > 0 ? ' · 约剩 ' + eta + ' 分钟' : '');
+    (eta > 0 && !s.stopped ? ' · 约剩 ' + fmtDur(eta) : '') +
+    (s.bytes ? ' · 已下载 ' + (s.bytes / 1048576).toFixed(1) + ' MB' : '');
   $('#dlStat2').textContent = info;
   $('#dlStat').textContent = info;
 }
@@ -1900,18 +1924,33 @@ async function downloadAllLoop(list){
   let idx = 0;
   const worker = async () => {
     while(true){
-      if(dlAbort && dlAbort.signal.aborted) return;
+      /* ★ 每次取新任务前都检查停止标志（旧版只在 abort 检查，停止按钮失效的根因） */
+      if(!dlState || dlState.stopped) return;
+      if(dlAbort && dlAbort.signal && dlAbort.signal.aborted) return;
       const i = idx++;
       if(i >= list.length) return;
       const item = list[i];
       try{
         const ab = await fetchWithTimeout(item.url, NET_TIMEOUT, dlAbort ? dlAbort.signal : null);
+        if(!dlState || dlState.stopped) return;      /* 停止后不再写入 */
         dlState.bytes += (ab.byteLength || 0);
         await idbPut(item.key, new Uint8Array(ab));
+        /* ★ 成功后清掉「永久缺失」标记与残留失败 Promise，游戏内不再误跳过该字 */
+        packMissing.delete(item.key);
+        packLoading.delete(item.key);
         dlState.ok++;
-      }catch(e){ dlState.fail++; }
-      dlState.done = dlState.ok + dlState.fail;
-      updateDlUI();
+      }catch(e){
+        if(!dlState || dlState.stopped) return;      /* ★ 用户停止不算失败 */
+        dlState.fail++;
+        dlState.failedItems.push({
+          key: item.key, url: item.url,
+          reason: (e && e.message) ? String(e.message) : String(e)
+        });
+      }
+      if(dlState){
+        dlState.done = dlState.ok + dlState.fail;
+        updateDlUI();
+      }
     }
   };
   const ps = [];
@@ -1919,40 +1958,68 @@ async function downloadAllLoop(list){
   await Promise.all(ps);
 }
 function stopDownload(){
-  if(dlAbort){ try{ dlAbort.abort(); }catch(e){} dlAbort = null; }
-  if(dlState) dlState.stopped = true;
+  if(!dlState) return;
+  dlState.stopped = true;              /* 标志位先行，且不置空 dlAbort */
+  if(dlAbort){ try{ dlAbort.abort(); }catch(e){} }
 }
-async function startFullDownload(){
+async function startFullDownload(retryList){
+  /* ★ 防重入：正在下载时忽略重复点击 */
+  if(dlState && dlState.running){
+    toast('正在下载中', '请先停止当前任务');
+    return;
+  }
   const mode = getDataMode();
   if(mode === 'offline'){
     toast('无法下载', '当前是「仅离线」模式，请先切到「自动」或「仅在线」');
     return;
   }
-  /* ★ 增量：只下载本机还没有的，失败/新字补齐不必重下全部 */
-  const keys = await idbKeys();
-  const r = audioReadiness(keys);
-  if(!r.missing.length){
-    toast('全部已缓存', '字库音频完整，无需下载');
-    return;
+
+  let list, totalLabel;
+  if(Array.isArray(retryList) && retryList.length){
+    /* ★ 只重试上次失败的项 */
+    list = retryList.map(x => ({key:x.key, url:x.url}));
+    totalLabel = '重试失败项 ' + list.length + ' 个';
+  }else{
+    const keys = await idbKeys();
+    const r = audioReadiness(keys);
+    if(!r.missing.length){
+      toast('全部已缓存', '字库音频完整，无需下载');
+      return;
+    }
+    list = r.missing.map(keyToItem);
+    totalLabel = '需补齐 ' + list.length + ' 个（字库共 ' + r.total + '）';
   }
-  const list = r.missing.map(keyToItem);
+
   const dataWasOpen = $('#mData').classList.contains('show');
   dlAbort = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  dlState = { total:list.length, done:0, ok:0, fail:0, bytes:0, t0:Date.now(), stopped:false };
+  dlState = { total:list.length, done:0, ok:0, fail:0, bytes:0, t0:Date.now(), stopped:false, failedItems:[], running:true };
   $('#mDl').classList.add('show');
-  $('#dlTip').textContent = '需补齐 ' + list.length + ' 个（字库共 ' + r.total + '）…';
+  $('#dlTip').textContent = totalLabel + '…';
+  $('#dlStop').disabled = false;
   updateDlUI();
+
   await downloadAllLoop(list);
+  dlState.running = false;
+
   if(dlState.stopped){
-    $('#dlTip').textContent = '已停止（成功 ' + dlState.ok + ' 个）';
+    $('#dlTip').textContent = '已停止（成功 ' + dlState.ok + ' 个，已下载的会保留）';
+  }else if(dlState.fail === 0){
+    $('#dlTip').textContent = '全部下载完成！✅';
   }else{
-    $('#dlTip').textContent = dlState.fail ? ('下载完成，失败 ' + dlState.fail + ' 个（可再次点击重试）') : '全部下载完成！✅';
+    $('#dlTip').textContent = '完成，失败 ' + dlState.fail + ' 个（可点「重试失败」）';
   }
   updateDlUI();
-  setTimeout(() => {
-    $('#mDl').classList.remove('show');
-    if(dataWasOpen) openDataPanel();
-  }, 600);
+
+  /* ★ 按钮区切换：进行中显示「停止」，结束显示「重试/复制/关闭」 */
+  $('#dlBtns').style.display = 'none';
+  $('#dlDoneBar').style.display = 'flex';
+  $('#dlRetry').style.display = dlState.failedItems.length ? '' : 'none';
+}
+function closeDlPanel(){
+  $('#mDl').classList.remove('show');
+  $('#dlBtns').style.display = '';
+  $('#dlDoneBar').style.display = 'none';
+  openDataPanel();
 }
 
 /* ---------- 事件 ---------- */
@@ -1972,7 +2039,28 @@ $('#btnDlClear').addEventListener('click', () => {
   S.pendingCacheClear = true;
   $('#mAsk').classList.add('show');
 });
-$('#dlStop').addEventListener('click', () => { stopDownload(); $('#dlTip').textContent = '正在停止…'; });
+$('#dlStop').addEventListener('click', () => {
+  stopDownload();
+  $('#dlTip').textContent = '正在停止…';
+  $('#dlStop').disabled = true;
+});
+$('#dlDoneClose').addEventListener('click', closeDlPanel);
+$('#dlRetry').addEventListener('click', () => {
+  const items = dlState ? dlState.failedItems.slice() : [];
+  closeDlPanel();
+  if(items.length) startFullDownload(items);
+});
+$('#dlCopy').addEventListener('click', () => {
+  const items = dlState ? dlState.failedItems : [];
+  if(!items.length){ showCopyTip('没有失败记录'); return; }
+  const txt = items.map(x => x.key + ' — ' + x.reason + '\n  ' + x.url).join('\n') +
+    '\n\n时间：' + new Date().toLocaleString() + '\nUA：' + navigator.userAgent;
+  copyText(txt).then(() => showCopyTip('失败详情已复制'))
+    .catch(() => showCopyTip('复制失败，请手动查看'));
+});
+$('#mDl').addEventListener('click', e => {
+  if(e.target.id === 'mDl' && dlState && !dlState.running) closeDlPanel();
+});
 $('#reportClose').addEventListener('click', () => $('#mReport').classList.remove('show'));
 $('#mReport').addEventListener('click', e => { if(e.target.id === 'mReport') $('#mReport').classList.remove('show'); });
 $('#reportClear').addEventListener('click', () => {
@@ -2098,7 +2186,7 @@ $('#failCopy').addEventListener('click', () => {
 });
 $('#mFail').addEventListener('click', e => { if(e.target.id === 'mFail') $('#mFail').classList.remove('show'); });
 
-/* ★ Esc：确认弹窗最先关（避免和数据面板同时开着时只剩孤零零的确认框） */
+/* ★ Esc 关闭顺序：确认框 → 配对成功（必须走 closeOk 解锁棋盘）→ 加载 → 下载 → 数据 → 报告 */
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
   if($('#mAsk').classList.contains('show')){
@@ -2106,8 +2194,17 @@ document.addEventListener('keydown', e => {
     $('#mAsk').classList.remove('show');
     return;
   }
+  if($('#mOk').classList.contains('show')){
+    stopAudioNow();
+    closeOk();                       /* ★ 走 closeOk 才会解锁 S.lock（旧版直接关弹窗导致棋盘锁死） */
+    return;
+  }
   if($('#mLoad').classList.contains('show')){ cancelLoad(); return; }
-  if($('#mDl').classList.contains('show')){ stopDownload(); $('#mDl').classList.remove('show'); return; }
+  if($('#mDl').classList.contains('show')){
+    if(dlState && dlState.running){ stopDownload(); $('#dlTip').textContent = '正在停止…'; }
+    else { closeDlPanel(); }
+    return;
+  }
   if($('#mData').classList.contains('show')){ $('#mData').classList.remove('show'); return; }
   if($('#mReport').classList.contains('show')){ $('#mReport').classList.remove('show'); return; }
   const winWasOpen = $('#mWin').classList.contains('show');

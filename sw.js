@@ -1,7 +1,7 @@
 /* 汉字拼音配对消消乐 · Service Worker
    作用：缓存站点外壳，让网页断网也能打开。
    音频文件不在这里缓存 —— 由 index.html 的 IndexedDB 统一管理，避免双份占用空间。*/
-const CACHE_VER = 'hzpy-v5.2.1';
+const CACHE_VER = 'hzpy-v5.2.2';
 const SHELL = ['./', './index.html', './zku-data.js', './manifest.json', './logo.png', './reward.webp'];
 
 /* 需要与页面版本保持一致的文件：网络优先，断网回退缓存 */
