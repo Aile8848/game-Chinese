@@ -1,8 +1,11 @@
 /* 汉字拼音配对消消乐 · Service Worker
    作用：缓存站点外壳，让网页断网也能打开。
    音频文件不在这里缓存 —— 由 index.html 的 IndexedDB 统一管理，避免双份占用空间。*/
-const CACHE_VER = 'hzpy-v5.2';
+const CACHE_VER = 'hzpy-v5.2.1';
 const SHELL = ['./', './index.html', './zku-data.js', './manifest.json', './logo.png', './reward.webp'];
+
+/* 需要与页面版本保持一致的文件：网络优先，断网回退缓存 */
+const MUST_FRESH = ['/zku-data.js', '/manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -35,6 +38,20 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE_VER).then(c => c.put('./index.html', copy));
         return r;
       }).catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+    );
+    return;
+  }
+
+  /* 字库 / manifest：网络优先，保证与页面版本一致；断网回退缓存 */
+  if(MUST_FRESH.some(p => url.pathname === p || url.pathname === p + '/')){
+    e.respondWith(
+      fetch(req).then(r => {
+        if(r && r.ok){
+          const copy = r.clone();
+          caches.open(CACHE_VER).then(c => c.put(req, copy));
+        }
+        return r;
+      }).catch(() => caches.match(req))
     );
     return;
   }

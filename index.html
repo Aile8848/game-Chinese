@@ -110,6 +110,11 @@ body.hell .card.playing{border-color:var(--hell);box-shadow:0 0 0 5px rgba(226,6
 .empty{color:#B9A489;font-size:14px;padding:4px 2px}
 .mask{position:fixed;inset:0;background:rgba(70,50,25,.42);display:none;place-items:center;z-index:60;padding:20px;backdrop-filter:blur(2px)}
 .mask.show{display:grid}
+/* ★ 弹窗层级：确认弹窗必须压住数据面板等父级；进度类弹窗压住普通面板；toast 最顶层 */
+#mAsk{z-index:110}
+#mDl{z-index:105}
+#mLoad{z-index:105}
+#mFail{z-index:105}
 .modal{background:var(--panel);border-radius:32px;padding:28px 26px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(120,80,30,.3);border:3px solid var(--line);animation:in .28s;max-height:86vh;overflow:auto}
 @keyframes in{from{transform:scale(.86) translateY(18px);opacity:0}to{transform:none;opacity:1}}
 .modal h2{margin:0 0 6px;font-size:22px;text-align:center}
@@ -120,7 +125,7 @@ body.hell .card.playing{border-color:var(--hell);box-shadow:0 0 0 5px rgba(226,6
 .mbtns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 .autorow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;margin-bottom:-4px;font-size:13px;color:var(--ink2);font-weight:600;cursor:pointer;user-select:none;font-variant-numeric:tabular-nums}
 .autorow input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer;margin:0}
-.toast{position:fixed;left:50%;top:22%;transform:translateX(-50%) scale(.9);z-index:80;pointer-events:none;background:#fff;border:3px solid #F6C7B6;border-radius:26px;padding:16px 24px;text-align:center;box-shadow:0 14px 34px rgba(150,70,40,.24);opacity:0;transition:.18s}
+.toast{position:fixed;left:50%;top:22%;transform:translateX(-50%) scale(.9);z-index:120;pointer-events:none;background:#fff;border:3px solid #F6C7B6;border-radius:26px;padding:16px 24px;text-align:center;box-shadow:0 14px 34px rgba(150,70,40,.24);opacity:0;transition:.18s}
 .toast.show{opacity:1;transform:translateX(-50%) scale(1)}
 .toast .th{font-size:20px;font-weight:800;color:var(--err)}
 .toast .ts{font-size:14px;color:var(--ink2);margin-top:4px}
@@ -148,7 +153,7 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 .sitefoot .btn-sponsor{margin-top:14px;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;color:#fff;letter-spacing:1px;background:linear-gradient(180deg,#FFC46B,#F07C1E);padding:11px 26px;border-radius:22px;box-shadow:0 4px 0 #D96A15;transition:.12s;white-space:nowrap}
 .sitefoot .btn-sponsor:active{transform:translateY(3px);box-shadow:0 1px 0 #D96A15}
 .reward-img{width:min(260px,72vw);max-width:260px;height:auto;display:block;margin:6px auto 0;border-radius:18px;border:2px solid var(--line);background:#fff}
-.copytip{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);z-index:90;pointer-events:none;background:#5A452C;color:#FFF7E9;font-size:14px;font-weight:700;padding:10px 20px;border-radius:99px;box-shadow:0 8px 22px rgba(90,69,44,.3);opacity:0;transition:.2s;white-space:nowrap}
+.copytip{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);z-index:130;pointer-events:none;background:#5A452C;color:#FFF7E9;font-size:14px;font-weight:700;padding:10px 20px;border-radius:99px;box-shadow:0 8px 22px rgba(90,69,44,.3);opacity:0;transition:.2s;white-space:nowrap}
 .copytip.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .loadbar{height:16px;background:#F3E4C8;border-radius:99px;overflow:hidden;border:2px solid var(--line);margin:16px 0 8px}
 .loadbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD166,var(--brand));transition:width .25s}
@@ -173,7 +178,7 @@ canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 .ritem{display:flex;align-items:center;gap:12px;background:#FFF6EC;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
 .ritem.good{background:#F1FBF4;border-color:#BFE6CE}
 .ritem.bad{background:#FFF0EA;border-color:#F8D3C4}
-.ritem .rc{font-size:26px;font-family:"KaiTi","STKaiti","Kaiti SC","楷体",serif;font-weight:800;width:34px;max-width:34px;text-align:center;flex:none;overflow:hidden;line-height:1.15}
+.ritem .rc{font-size:26px;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:800;width:34px;max-width:34px;text-align:center;flex:none;overflow:hidden;line-height:1.15}
 .ritem .rb{flex:1;min-width:0}
 .ritem .rt{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;color:var(--ink2);gap:4px 10px;flex-wrap:wrap}
 .ritem .rt .nm{flex:1 1 110px;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;word-break:break-word;line-height:1.55}
@@ -273,7 +278,7 @@ body.dark .modebox .d{color:#A89878}
       <div class="logo">字</div>
       <div>
         <h1>汉字拼音配对消消乐</h1>
-        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.2</div>
+        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.2.1</div>
       </div>
     </div>
     <div class="tools">
@@ -317,7 +322,7 @@ body.dark .modebox .d{color:#A89878}
   <div class="sitefoot">
     <div class="cr">© 2026 Aile＆Leci · 保留所有权利
       <a class="repo" href="https://github.com/Aile8848/game-Chinese" target="_blank" rel="noopener" title="GitHub 开源仓库">
-        <svg viewBox="0 0 16 16" width="17" height="17" style="flex:none;fill:currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0.21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <svg viewBox="0 0 16 16" width="17" height="17" style="flex:none;fill:currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         <span>开源仓库</span>
       </a>
     </div>
@@ -427,7 +432,7 @@ body.dark .modebox .d{color:#A89878}
   <input type="file" id="fileImport" accept=".json,application/json" hidden>
 </div></div>
 
-<!-- ★ 5.2 数据源与缓存面板 -->
+<!-- ★ 数据源与缓存面板 -->
 <div class="mask" id="mData"><div class="modal" style="max-width:480px">
   <h2>☁️ 数据源与缓存</h2>
   <div class="tip">控制音频从哪里来，以及一次性把全部音频存到本机</div>
@@ -440,12 +445,12 @@ body.dark .modebox .d{color:#A89878}
       <option value="offline">仅离线（只用本机缓存，不联网）</option>
     </select>
     <div class="d" id="modeInfo">正在统计本机缓存…</div>
-    <div class="d">💡「仅离线」适合地铁、飞行等无网环境；「仅在线」适合想随时拿到最新音频文件。</div>
+    <div class="d">💡「仅离线」适合地铁、飞行等无网环境；先「全量下载」再切「仅离线」即可完全离线使用。</div>
   </div>
 
   <div class="modebox">
     <div style="font-weight:700;font-size:15px">⬇️ 音频包全量下载</div>
-    <div class="d">把字库里所有单字、组词和通关语音一次性下载到本机，之后完全离线可用。</div>
+    <div class="d">把字库里所有单字、组词和通关语音下载到本机。只下载缺少的部分，已缓存的自动跳过。</div>
     <div class="dlrow">
       <button class="btn" id="btnDlAll">⬇️ 全量下载</button>
       <button class="btn ghost" id="btnDlClear">🗑 清空缓存</button>
@@ -458,7 +463,7 @@ body.dark .modebox .d{color:#A89878}
   </div>
 </div></div>
 
-<!-- ★ 5.2 全量下载进度弹窗 -->
+<!-- ★ 全量下载进度弹窗 -->
 <div class="mask" id="mDl"><div class="modal" style="max-width:400px;text-align:center">
   <div style="font-size:44px">⬇️</div>
   <h2>正在下载音频包</h2>
@@ -484,9 +489,9 @@ body.dark .modebox .d{color:#A89878}
 
 <div class="mask" id="mGuide"><div class="modal" style="max-width:480px">
   <div class="guide-em">🎉</div>
-  <div class="guide-hd">5.2 版本已上线</div>
-  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">数据源开关</b>（在线 / 离线 / 自动）、<b>音频包全量下载</b>，并修复了学习报告的显示问题。</div>
-  <div class="tip" style="margin-top:12px;color:var(--ink2)">想完全离线使用？点左上角「☁️ 数据」→ 全量下载即可 ☁️</div>
+  <div class="guide-hd">5.2.1 版本已上线</div>
+  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">离线模式完整化</b>——全量缓存不再被数量上限裁剪，数据面板显示缓存就绪度，开局不再重复弹加载框。</div>
+  <div class="tip" style="margin-top:12px;color:var(--ink2)">点左上角「☁️ 数据」→ 全量下载 → 切「仅离线」，即可完全离线使用 ☁️</div>
   <div class="tip" style="margin-top:16px;font-size:13px">💡 如有使用问题，欢迎通过页面底部的反馈邮箱告诉我们</div>
   <div class="mbtns">
     <button class="btn" id="guideOk">我知道了，开始游戏 ▶</button>
@@ -562,7 +567,7 @@ const LS = {
   dark: 'hzpy_dark_v1',
   dataMode: 'hzpy_datamode_v1'
 };
-const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v8', guide: 'hzpy_guide_v8' };
+const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v9', guide: 'hzpy_guide_v9' };
 
 const PHRASE_WIN_OK    = '全部完成真棒';
 const PHRASE_WIN_PERFECT = '太厉害了全部答对';
@@ -601,7 +606,7 @@ function saveUsed(a, g){ localStorage.setItem(LS.used(g||S.grade), JSON.stringif
 function getStats(g){ return readJSON(LS.stats(g||S.grade), {}); }
 function saveStats(o, g){ try{ localStorage.setItem(LS.stats(g||S.grade), JSON.stringify(o)); }catch(e){} }
 
-/* ---------- 数据源模式（★ 5.2） ---------- */
+/* ---------- 数据源模式 ---------- */
 function getDataMode(){
   const v = localStorage.getItem(LS.dataMode);
   return (v === 'online' || v === 'offline') ? v : 'auto';
@@ -642,11 +647,13 @@ function pickJPath(obj, path){
 }
 
 /* ================================================================
- *  IndexedDB 音频持久化缓存（★ 5.1）
+ *  IndexedDB 音频持久化缓存
+ *  ★ IDB_MAX 提高到 12000：字库全量约 5000 个文件，
+ *    旧值 1500 会在全量下载时边下边删，导致离线不可用
  * ================================================================ */
 const IDB_NAME = 'hzpy-audio';
 const IDB_STORE = 'mp3';
-const IDB_MAX = 1500;
+const IDB_MAX = 12000;
 let idbDb = null, idbBroken = false, idbCount = 0;
 
 function openIDB(){
@@ -901,7 +908,7 @@ function judge(){
   }
 }
 
-/* ---------- 音效（★ 5.1，现场合成） ---------- */
+/* ---------- 音效（现场合成） ---------- */
 function sfxSuccess(){
   const ctx = ensureCtx(); if(!ctx) return;
   const t = ctx.currentTime + 0.01;
@@ -935,7 +942,7 @@ function sfxError(){
   }catch(e){}
 }
 
-/* ---------- 学习统计（★ 5.1） ---------- */
+/* ---------- 学习统计 ---------- */
 function recordStat(p, ok){
   try{
     const st = getStats();
@@ -953,7 +960,6 @@ function gnameOf(){
 }
 function openReport(){
   const st = getStats();
-  /* 用键名兜底，兼容旧数据（早期版本没存 c 字段） */
   const items = Object.keys(st).map(k => {
     const v = st[k] || {};
     return {
@@ -1250,24 +1256,20 @@ function trimBlobs(){
   keys.forEach(k => { try{ URL.revokeObjectURL(blobUrls.get(k)); }catch(e){} blobUrls.delete(k); });
 }
 
-/* ★ 取音频字节：按数据源模式决定从哪来 */
+/* 取音频字节：按数据源模式决定从哪来 */
 function loadAudioBytes(kind, text, signal){
   const key = packKey(kind, text);
   const mode = getDataMode();
-  /* 仅在线：每次都联网（同时更新缓存） */
   if(mode === 'online'){
     return fetchWithTimeout(packUrl(kind, text), NET_TIMEOUT, signal)
       .then(ab => { try{ idbPut(key, new Uint8Array(ab)); }catch(e){} return ab; });
   }
-  /* 仅离线 / 自动：先查本机缓存 */
   return idbGet(key).then(rec => {
     if(rec && rec.b && rec.b.byteLength){
       const u8 = rec.b;
       return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
     }
-    /* 仅离线：缓存没有就直接报错，绝不联网 */
     if(mode === 'offline') throw new Error('离线模式：本机没有缓存');
-    /* 自动：缓存没有则联网并写回缓存 */
     return fetchWithTimeout(packUrl(kind, text), NET_TIMEOUT, signal)
       .then(ab => { try{ idbPut(key, new Uint8Array(ab)); }catch(e){} return ab; });
   });
@@ -1327,10 +1329,10 @@ function preloadAudio(kind, text, opt){
   return pr;
 }
 
-/* 开局音频准备弹窗：真实进度 + 并发限流(4) + 取消 */
+/* ★ 开局音频准备弹窗：先查 IDB，本机已有的不弹窗（离线/自动模式） */
 let loadCancelled = false;
 let loadAbort = null;
-function preloadRoundWithModal(pairs){
+async function preloadRoundWithModal(pairs){
   if(getVoiceSrc() !== 'pack') return;
   badPack.length = 0;
   loadCancelled = false;
@@ -1345,18 +1347,28 @@ function preloadRoundWithModal(pairs){
       if(!t || (k === 'char' && !isHanzi(t))) return;
       const key = packKey(k, t);
       if(seen.has(key)) return;
-      seen.add(key); list.push([k, t]);
+      seen.add(key); list.push([k, t, key]);
     });
   });
-  const todo = list.filter(pair => {
-    const key = packKey(pair[0], pair[1]);
-    return !(decodedBuf.has(key) || blobUrls.has(key) || packMissing.has(key));
+
+  /* ★ 先异步查一次 IDB：本机已有的不进弹窗，避免重复「加载中」 */
+  const mode = getDataMode();
+  const idbSet = new Set(mode === 'online' ? [] : await idbKeys());
+  const todo = list.filter(item => {
+    const key = item[2];
+    if(decodedBuf.has(key) || blobUrls.has(key) || packMissing.has(key)) return false;
+    if(mode !== 'online' && idbSet.has(key)) return false;
+    return true;
   });
   if(!todo.length) return;
 
   const mask = $('#mLoad');
   mask.classList.add('show');
-  $('#loadTip').textContent = '正在准备本局朗读音频（共 ' + todo.length + ' 个）';
+  if(mode === 'offline'){
+    $('#loadTip').textContent = '⚠️ 离线模式：' + todo.length + ' 个音频本机没有，将改用本地语音';
+  }else{
+    $('#loadTip').textContent = '正在准备本局朗读音频（共 ' + todo.length + ' 个）';
+  }
   $('#loadItem').textContent = '准备中…';
   let done = 0;
   const total = todo.length;
@@ -1777,7 +1789,7 @@ function importData(file){
 
 /* ============== 横幅通知 ============== */
 const NOTICE_ITEMS = [
-  {em:'🚀', t:'5.2 版本已上线：数据源开关、音频包全量下载，学习报告显示已修复！'},
+  {em:'📴', t:'离线模式已完整化：全量缓存不再被数量上限裁剪，开局不再重复弹加载框！'},
   {em:'🛠️', t:'如有使用问题，欢迎通过页面底部的反馈邮箱反馈。'}
 ];
 function initNotify(){
@@ -1804,32 +1816,8 @@ function initGuide(){
 }
 
 /* ================================================================
- *  数据源与全量下载（★ 5.2）
+ *  数据源与全量下载（★ 5.2.1：就绪度统计 + 增量补齐）
  * ================================================================ */
-function openDataPanel(){
-  $('#modeSel').value = getDataMode();
-  $('#mData').classList.add('show');
-  idbKeys().then(keys => {
-    const n = keys.length;
-    const mode = getDataMode();
-    $('#modeInfo').textContent = '本机已缓存 ' + n + ' 个音频' +
-      (mode === 'offline' ? '（离线模式下只使用这些）' :
-       mode === 'online' ? '（在线模式会优先联网获取最新文件）' :
-       '（自动模式：先用缓存，缺失才联网）');
-  });
-}
-function applyDataMode(){
-  const mode = $('#modeSel').value;
-  localStorage.setItem(LS.dataMode, mode);
-  const names = {
-    auto:'自动（优先本地缓存，缺失则联网）',
-    online:'仅在线（每次联网获取）',
-    offline:'仅离线（只用本机缓存，不联网）'
-  };
-  toast('已切换', names[mode] || mode);
-  openDataPanel();
-}
-/* 收集字库里所有需要下载的音频 key */
 function collectAllAudioKeys(){
   const set = new Set();
   Object.keys(ZKU || {}).forEach(g => {
@@ -1844,6 +1832,53 @@ function collectAllAudioKeys(){
   set.add(packKey('word', PHRASE_WIN_OK));
   set.add(packKey('word', PHRASE_WIN_PERFECT));
   return Array.from(set);
+}
+/* key → {key, kind, text, url} */
+function keyToItem(k){
+  const i = k.indexOf(':');
+  const kind = k.slice(0, i);
+  const text = k.slice(i + 1);
+  return { key:k, kind:kind, text:text, url:packUrl(kind, text) };
+}
+/* 就绪度：字库共需 vs 本机已有 */
+function audioReadiness(idbKeysArr){
+  const need = collectAllAudioKeys();
+  const haveSet = new Set(idbKeysArr);
+  const missing = need.filter(k => !haveSet.has(k));
+  return { total: need.length, have: need.length - missing.length, missing: missing };
+}
+function openDataPanel(){
+  $('#modeSel').value = getDataMode();
+  $('#mData').classList.add('show');
+  $('#modeInfo').textContent = '正在统计本机缓存…';
+  $('#dlStat').textContent = '统计中…';
+  idbKeys().then(keys => {
+    const r = audioReadiness(keys);
+    const mode = getDataMode();
+    let tip = '本机已缓存 ' + r.have + ' / 字库共需 ' + r.total + ' 个音频';
+    if(r.missing.length === 0){
+      tip += ' ✅ 全部就绪，可完全离线';
+    }else if(mode === 'offline'){
+      tip += ' ⚠️ 离线模式下缺 ' + r.missing.length + ' 个，缺的会改用本地语音';
+    }else{
+      tip += '，还缺 ' + r.missing.length + ' 个';
+    }
+    $('#modeInfo').textContent = tip;
+    $('#dlStat').textContent = r.missing.length
+      ? ('待补齐 ' + r.missing.length + ' 个（点全量下载开始）')
+      : '✅ 全部已缓存，无需下载';
+  });
+}
+function applyDataMode(){
+  const mode = $('#modeSel').value;
+  localStorage.setItem(LS.dataMode, mode);
+  const names = {
+    auto:'自动（优先本地缓存，缺失则联网）',
+    online:'仅在线（每次联网获取）',
+    offline:'仅离线（只用本机缓存，不联网）'
+  };
+  toast('已切换', names[mode] || mode);
+  openDataPanel();
 }
 let dlAbort = null, dlState = null;
 function updateDlUI(){
@@ -1893,27 +1928,31 @@ async function startFullDownload(){
     toast('无法下载', '当前是「仅离线」模式，请先切到「自动」或「仅在线」');
     return;
   }
-  const keys = collectAllAudioKeys();
-  const list = keys.map(k => {
-    const parts = k.split(':');
-    const kind = parts[0];
-    const text = parts.slice(1).join(':');
-    return {key:k, url:packUrl(kind, text)};
-  });
-  if(!list.length){ toast('没有可下载内容', '字库为空'); return; }
+  /* ★ 增量：只下载本机还没有的，失败/新字补齐不必重下全部 */
+  const keys = await idbKeys();
+  const r = audioReadiness(keys);
+  if(!r.missing.length){
+    toast('全部已缓存', '字库音频完整，无需下载');
+    return;
+  }
+  const list = r.missing.map(keyToItem);
+  const dataWasOpen = $('#mData').classList.contains('show');
   dlAbort = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   dlState = { total:list.length, done:0, ok:0, fail:0, bytes:0, t0:Date.now(), stopped:false };
   $('#mDl').classList.add('show');
-  $('#dlTip').textContent = '正在下载全部音频（共 ' + list.length + ' 个）…';
+  $('#dlTip').textContent = '需补齐 ' + list.length + ' 个（字库共 ' + r.total + '）…';
   updateDlUI();
   await downloadAllLoop(list);
   if(dlState.stopped){
     $('#dlTip').textContent = '已停止（成功 ' + dlState.ok + ' 个）';
   }else{
-    $('#dlTip').textContent = dlState.fail ? ('下载完成，失败 ' + dlState.fail + ' 个') : '全部下载完成！';
+    $('#dlTip').textContent = dlState.fail ? ('下载完成，失败 ' + dlState.fail + ' 个（可再次点击重试）') : '全部下载完成！✅';
   }
   updateDlUI();
-  setTimeout(() => { $('#mDl').classList.remove('show'); openDataPanel(); }, 600);
+  setTimeout(() => {
+    $('#mDl').classList.remove('show');
+    if(dataWasOpen) openDataPanel();
+  }, 600);
 }
 
 /* ---------- 事件 ---------- */
@@ -2018,8 +2057,8 @@ $('#askYes').addEventListener('click', () => {
       blobUrls.clear();
       packMissing.clear();
       $('#mAsk').classList.remove('show');
-      $('#mData').classList.remove('show');
       $('#modeInfo').textContent = '本机已缓存 0 个音频';
+      $('#dlStat').textContent = '待补齐全部（点全量下载开始）';
       toast('已清空', '本机音频缓存已删除');
     });
     return;
@@ -2059,8 +2098,14 @@ $('#failCopy').addEventListener('click', () => {
 });
 $('#mFail').addEventListener('click', e => { if(e.target.id === 'mFail') $('#mFail').classList.remove('show'); });
 
+/* ★ Esc：确认弹窗最先关（避免和数据面板同时开着时只剩孤零零的确认框） */
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
+  if($('#mAsk').classList.contains('show')){
+    S.pendingReportClear = false; S.pendingCacheClear = false;
+    $('#mAsk').classList.remove('show');
+    return;
+  }
   if($('#mLoad').classList.contains('show')){ cancelLoad(); return; }
   if($('#mDl').classList.contains('show')){ stopDownload(); $('#mDl').classList.remove('show'); return; }
   if($('#mData').classList.contains('show')){ $('#mData').classList.remove('show'); return; }
