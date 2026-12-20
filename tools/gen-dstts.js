@@ -24,7 +24,7 @@ const API_URL = 'https://api.deepseek.com/v1/tools/tts';
 const VOICE_ID = process.env.DS_VOICE || 'stella';   // stella=海星女声（用户已选）| tide=暗潮男声
 const OUT_ROOT = path.join(__dirname, '..', 'audio2'); // 第二语音包根目录
 const PHRASES = ['全部完成真棒', '太厉害了全部答对'];    // 通关语音
-const CONCURRENCY = 8;
+const CONCURRENCY = 30;
 const RETRY_MAX = 3;
 const SAMPLE_RATE = 24000;
 const MP3_KBPS = 48;
