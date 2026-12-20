@@ -2206,7 +2206,7 @@ function closeDlPanel(){
  *  护眼提醒（★ v5.3.1：局末弹出——满 30 分钟先排队，
  *  直到当前一局结束、下一局开始瞬间才显示，绝不打断配对）
  * ================================================================ */
-const REST_SECS = 60;
+const REST_SECS = 1800;
 let playedSecs = 0;
 let restPending = false;
 let restTimerId = null;
