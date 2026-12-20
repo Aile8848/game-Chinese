@@ -17,3 +17,4 @@ hzpy-backup-*.json
 
 # 依赖目录（如有）
 node_modules/
+.ssh-backup/
