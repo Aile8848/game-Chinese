@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>【测试版】汉字拼音配对消消乐 · 小学语文生字练习</title>
+<title>【旧版备份】汉字拼音配对消消乐 · 小学语文生字练习</title>
 <link rel="icon" href="/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="manifest" href="manifest.json">
@@ -282,7 +282,7 @@ body.dark .modebox .d{color:#A89878}
       <div class="logo">字</div>
       <div>
         <h1>汉字拼音配对消消乐</h1>
-        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.3.3-test（双包+衔接优化+多提供商TTS）</div>
+        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.3.2</div>
       </div>
     </div>
     <div class="tools">
@@ -400,20 +400,6 @@ body.dark .modebox .d{color:#A89878}
     <b>☁️ 第三方语音 API（进阶）</b>
     <div class="d">调用任意在线 TTS 接口。此为进阶功能，参数请以你的服务商文档为准；失败时自动降级为本地语音。普通用户请选「音频包」。</div>
     <div class="apirow" id="apiRow">
-      <div class="d" style="margin-top:8px">① 选择提供商（填 Key 即可，参数已预置）：</div>
-      <select id="apiProv" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
-        <option value="deepseek">DeepSeek（国内直连 · 海星女声/暗潮男声）</option>
-        <option value="openai">OpenAI（tts-1 · 六种音色）</option>
-        <option value="groq">Groq（PlayAI · 有免费额度）</option>
-        <option value="siliconflow">硅基流动（国内直连 · CosyVoice · 有免费模型）</option>
-        <option value="minimax">MiniMax（国内 · 中文效果顶级 · 需 GroupId）</option>
-        <option value="azure">Azure 语音（企业级 · 需 Region）</option>
-        <option value="custom">自定义（高级：完整模板）</option>
-      </select>
-      <div id="apiProvTips" class="d" style="margin-top:6px"></div>
-      <div id="apiProvExtras"></div>
-
-      <div id="apiCustomBox" style="display:none">
       <div class="d" style="margin-top:8px">① 接口地址模板，用 <b>{text}</b> 表示要读的文字：</div>
       <input type="text" id="apiBase" placeholder="https://api.example.com/tts?text={text}&voice=alloy" autocomplete="off">
       <div class="d" style="margin-top:8px">② API Key（可选，也可直接写在上面模板里）：</div>
@@ -432,15 +418,8 @@ body.dark .modebox .d{color:#A89878}
       </select>
       <input type="text" id="apiJPath" placeholder="JSON 取值路径，如 data.url 或 list.0.url（仅「JSON」时生效）" autocomplete="off" style="margin-top:6px">
       <div class="d" style="margin-top:8px">常见示例：OpenAI 填 <b>https://api.openai.com/v1/audio/speech?text={text}</b> + Bearer Key（注意该接口还需 model/voice 等参数，请按官方文档补全）。</div>
-      </div><!-- /apiCustomBox -->
     </div>
   </label>
-
-  <div class="d" style="margin-top:14px;text-align:center">🎙️ 语音包（音频包模式生效）：</div>
-  <select id="packSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
-    <option value="pack1">经典包（Edge TTS · 现有音色）</option>
-    <option value="pack2">DeepSeek 包（海星女声 · 新）</option>
-  </select>
 
   <div class="d" style="margin-top:14px;text-align:center">🌙 暗黑模式：</div>
   <select id="darkSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
@@ -521,8 +500,8 @@ body.dark .modebox .d{color:#A89878}
 
 <div class="mask" id="mGuide"><div class="modal" style="max-width:480px">
   <div class="guide-em">🎉</div>
-  <div class="guide-hd">5.3.1 版本已上线</div>
-  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">护眼提醒优化</b>——休息提醒只会在<b>当前一局结束后</b>出现，绝不会打断正在进行的配对！</div>
+  <div class="guide-hd">5.3.2 版本已上线</div>
+  <div class="tip" style="margin-top:8px">本次更新：<b style="color:var(--ok)">朗读衔接优化</b>——配对成功后单字与组词的衔接更紧凑，听起来更流畅！</div>
   <div class="tip" style="margin-top:12px;color:var(--ink2)">点左上角「☁️ 数据」→ 全量下载 → 切「仅离线」，即可完全离线使用 ☁️</div>
   <div class="tip" style="margin-top:16px;font-size:13px">💡 如有使用问题，欢迎通过页面底部的反馈邮箱告诉我们</div>
   <div class="mbtns">
@@ -611,10 +590,6 @@ const LS = {
   apiResp: 'hzpy_apiresp_v1',
   apiJPath: 'hzpy_apijpath_v1',
   dark: 'hzpy_dark_v1',
-  pack2: 'hzpy_pack2_v1',
-  apiProv: 'hzpy_apiprovider_v1',
-  apiVoiceSel: 'hzpy_apivoice_v1',
-  apiExtra: 'hzpy_apiextra_v1',
   dataMode: 'hzpy_datamode_v1'
 };
 const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v15', guide: 'hzpy_guide_v15' };
@@ -634,7 +609,7 @@ const REVIEW = { served: new Set(), cleared: new Set() };
 /* ================================================================
  *  运行日志：环形缓冲 + 上次会话错误持久化 + 一键导出（txt 下载）
  * ================================================================ */
-const LOG_VER = '5.3.1';
+const LOG_VER = '5.3.2';
 const LOG_MAX = 300;
 const PLOG_KEY = 'hzpy_persist_log_v1';
 const PLOG_MAX = 50;
@@ -807,110 +782,6 @@ function pickJPath(obj, path){
   try{
     return String(path).split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
   }catch(e){ return null; }
-}
-
-/* ================================================================
- *  主流 TTS 提供商预设（v5.3.3-test）：用户只填 Key 即可出声
- *  ================================================================ */
-const PROVIDERS = {
-  deepseek: {
-    name: 'DeepSeek',
-    endpoint: 'https://api.deepseek.com/v1/tools/tts',
-    method: 'POST',
-    keyIn: 'bearer',
-    body: (text, voice, ex) => ({ text: text, voice_id: voice || 'stella', format: 'wav', filter_markdown: false }),
-    resp: 'audio',
-    voices: ['stella', 'tide'],
-    voiceNames: { stella: '海星（女声）', tide: '暗潮（男声）' },
-    tip: '国内可直连。Key 在 platform.deepseek.com 创建。计费：每万字符约 1.5 元（限时 5 折）。'
-  },
-  openai: {
-    name: 'OpenAI',
-    endpoint: 'https://api.openai.com/v1/audio/speech',
-    method: 'POST',
-    keyIn: 'bearer',
-    body: (text, voice, ex) => ({ model: 'tts-1', input: text, voice: voice || 'alloy', response_format: 'mp3' }),
-    resp: 'audio',
-    voices: ['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'],
-    voiceNames: { alloy: 'Alloy（中性）', echo: 'Echo（男）', fable: 'Fable（英式）', onyx: 'Onyx（浑厚男）', nova: 'Nova（女）', shimmer: 'Shimmer（柔和女）' },
-    tip: '国际服务，国内网络可能不通（不通时自动降级本地语音）。Key 在 platform.openai.com 创建。'
-  },
-  groq: {
-    name: 'Groq',
-    endpoint: 'https://api.groq.com/openai/v1/audio/speech',
-    method: 'POST',
-    keyIn: 'bearer',
-    body: (text, voice, ex) => ({ model: 'playai-tts', input: text, voice: voice || 'Fritz-PlayAI', response_format: 'wav' }),
-    resp: 'audio',
-    voices: ['Fritz-PlayAI', 'Arista-PlayAI', 'Atlas-PlayAI', 'Basil-PlayAI', 'Celeste-PlayAI', 'Chester-PlayAI'],
-    voiceNames: { 'Fritz-PlayAI': 'Fritz', 'Arista-PlayAI': 'Arista', 'Atlas-PlayAI': 'Atlas', 'Basil-PlayAI': 'Basil', 'Celeste-PlayAI': 'Celeste', 'Chester-PlayAI': 'Chester' },
-    tip: '有免费额度。Key 在 console.groq.com 创建。中文效果一般，英文推荐。'
-  },
-  siliconflow: {
-    name: '硅基流动',
-    endpoint: 'https://api.siliconflow.cn/v1/audio/speech',
-    method: 'POST',
-    keyIn: 'bearer',
-    body: (text, voice, ex) => ({ model: 'FunAudioLLM/CosyVoice2-0.5B', input: text, voice: voice || 'FunAudioLLM/CosyVoice2-0.5B:alex', response_format: 'mp3' }),
-    resp: 'audio',
-    voices: [
-      'FunAudioLLM/CosyVoice2-0.5B:alex',
-      'FunAudioLLM/CosyVoice2-0.5B:anna',
-      'FunAudioLLM/CosyVoice2-0.5B:bella',
-      'FunAudioLLM/CosyVoice2-0.5B:benjamin',
-      'FunAudioLLM/CosyVoice2-0.5B:charles',
-      'FunAudioLLM/CosyVoice2-0.5B:claire',
-      'FunAudioLLM/CosyVoice2-0.5B:david',
-      'FunAudioLLM/CosyVoice2-0.5B:diana'
-    ],
-    voiceNames: { alex: 'Alex（男）', anna: 'Anna（女）', bella: 'Bella（女·激情）', benjamin: 'Benjamin（男）', charles: 'Charles（男·深邃）', claire: 'Claire（女）', david: 'David（男）', diana: 'Diana（女）' },
-    tip: '国内直连，CosyVoice2 中文效果好。Key 在 cloud.siliconflow.cn 创建，有免费模型额度。'
-  },
-  minimax: {
-    name: 'MiniMax',
-    endpoint: 'https://api.minimax.chat/v1/t2a_v2',
-    method: 'POST',
-    keyIn: 'bearer',
-    body: (text, voice, ex) => ({
-      model: 'speech-01-turbo',
-      text: text,
-      stream: false,
-      voice_setting: { voice_id: voice || 'female-shaonv', speed: 1.0, vol: 1.0, pitch: 0 },
-      audio_setting: { sample_rate: 24000, bitrate: 48000, format: 'mp3', channel: 1 }
-    }),
-    resp: 'json-hex',
-    jsonPath: 'data.audio',
-    voices: ['female-shaonv', 'female-yujie', 'female-chengshu', 'male-qn-qingse', 'male-qn-jingying', 'presenter_female', 'presenter_male'],
-    voiceNames: { 'female-shaonv': '少女（女）', 'female-yujie': '御姐（女）', 'female-chengshu': '成熟（女）', 'male-qn-qingse': '青涩青年（男）', 'male-qn-jingying': '精英青年（男）', 'presenter_female': '女主播', 'presenter_male': '男主播' },
-    extras: [{ id: 'groupId', label: 'GroupId（MiniMax 控制台查看，必填）', ph: '例如 1234567890' }],
-    urlSuffix: (ex) => ex.groupId ? '?GroupId=' + encodeURIComponent(ex.groupId) : '',
-    tip: '国内服务，中文 TTS 效果顶级。Key 与 GroupId 都在 platform.minimaxi.com 查看。'
-  },
-  azure: {
-    name: 'Azure 语音',
-    endpoint: 'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1',
-    method: 'POST',
-    keyIn: 'azurekey',
-    body: (text, voice, ex) => {
-      const v = voice || 'zh-CN-XiaoxiaoNeural';
-      return '<?xml version="1.0" encoding="UTF-8"?><speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN"><voice name="' + v + '"><prosody rate="-10%"><s>' + text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</s></prosody></voice></speak>';
-    },
-    contentType: 'application/ssml+xml',
-    resp: 'audio',
-    voices: ['zh-CN-XiaoxiaoNeural', 'zh-CN-XiaoyiNeural', 'zh-CN-YunjianNeural', 'zh-CN-YunxiNeural', 'zh-CN-YunxiaNeural', 'zh-CN-YunyangNeural', 'zh-CN-liaoning-XiaobeiNeural', 'zh-CN-shaanxi-XiaoniNeural'],
-    voiceNames: { 'zh-CN-XiaoxiaoNeural': '晓晓（女·标准）', 'zh-CN-XiaoyiNeural': '晓伊（女·活泼）', 'zh-CN-YunjianNeural': '云健（男· sports）', 'zh-CN-YunxiNeural': '云希（男·年轻）', 'zh-CN-YunxiaNeural': '云夏（男·孩童）', 'zh-CN-YunyangNeural': '云扬（男·新闻）', 'zh-CN-liaoning-XiaobeiNeural': '晓北（东北话）', 'zh-CN-shaanxi-XiaoniNeural': '晓妮（陕西话）' },
-    extras: [{ id: 'region', label: 'Azure Region（如 eastasia）', ph: 'eastasia' }],
-    urlBuilder: (ex) => 'https://' + (ex.region || 'eastasia') + '.tts.speech.microsoft.com/cognitiveservices/v1',
-    tip: 'Key 与 Region 在 portal.azure.com 的语音服务资源里查看。中文音色非常丰富（支持方言）。'
-  },
-  custom: { name: '自定义', custom: true, tip: '高级模式：手动填完整模板（原有功能）' }
-};
-function getApiProv(){
-  const v = localStorage.getItem(LS.apiProv);
-  return PROVIDERS[v] ? v : (localStorage.getItem(LS.apiBase) ? 'custom' : 'deepseek');
-}
-function getApiExtra(){
-  return readJSON(LS.apiExtra, {});
 }
 
 /* ================================================================
@@ -1538,10 +1409,8 @@ const DEC_TIMEOUT = 15000;
 
 function packKey(kind, text){ return kind + ':' + text; }
 function packUrl(kind, text){
-  const root = getVoicePack() === 'pack2' ? 'audio2' : 'audio';
-  return (kind === 'word' ? root + '/words/' : root + '/') + encodeURIComponent(text) + '.mp3';
+  return (kind === 'word' ? 'audio/words/' : 'audio/') + encodeURIComponent(text) + '.mp3';
 }
-function getVoicePack(){ return localStorage.getItem(LS.pack2) === '1' ? 'pack2' : 'pack1'; }
 function trimDecoded(){
   if(decodedBuf.size <= MAX_CACHE) return;
   const excess = decodedBuf.size - MAX_CACHE;
@@ -1805,81 +1674,29 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
 
   if(src === 'api'){
     stopAudioNow();
-    const provId = getApiProv();
-    const prov = PROVIDERS[provId] || PROVIDERS.custom;
     const cfg = getApiCfg();
-
-    /* 预设模式参数校验 */
-    if(prov.custom && !cfg.tpl){ speakLocalTTS(text, done, cardId, gen); return; }
-    if(!prov.custom && !cfg.key){ speakLocalTTS(text, done, cardId, gen); return; }
-
-    /* 计算请求 URL / 头 / 体 */
-    const ex = getApiExtra();
-    const voice = localStorage.getItem(LS.apiVoiceSel) || (prov.voices ? prov.voices[0] : '');
-    let url, headers = {}, bodyStr;
-    if(prov.custom){
-      url = buildApiUrl(text);
-      if(cfg.key && cfg.keyIn === 'header') headers['Authorization'] = 'Bearer ' + cfg.key;
-      bodyStr = null;
-    }else{
-      url = prov.urlBuilder ? prov.urlBuilder(ex) : prov.endpoint + (prov.urlSuffix ? prov.urlSuffix(ex) : '');
-      const bodyObj = prov.body(text, voice, ex);
-      if(prov.contentType){
-        headers['Content-Type'] = prov.contentType;
-        bodyStr = bodyObj;
-      }else{
-        headers['Content-Type'] = 'application/json';
-        bodyStr = JSON.stringify(bodyObj);
-      }
-      if(prov.keyIn === 'bearer') headers['Authorization'] = 'Bearer ' + cfg.key;
-      else if(prov.keyIn === 'azurekey'){
-        headers['Ocp-Apim-Subscription-Key'] = cfg.key;
-        headers['X-Microsoft-OutputFormat'] = 'audio-24khz-48kbitrate-mono-mp3';
-      }
-    }
-
-    const akey = 'api:' + provId + ':' + voice + ':' + text;
+    if(!cfg.tpl){ speakLocalTTS(text, done, cardId, gen); return; }
+    const akey = 'api:' + cfg.tpl + ':' + text;
     if(blobUrls.has(akey)){ playElement(blobUrls.get(akey), akey, cardId, done, gen); return; }
     setPlayingCard(cardId); showTTSBar();
-
-    fetch(url, { method: (bodyStr != null ? 'POST' : 'GET'), headers: headers, body: bodyStr })
+    const opt = {};
+    if(cfg.key && cfg.keyIn === 'header') opt.headers = { 'Authorization': 'Bearer ' + cfg.key };
+    fetch(buildApiUrl(text), opt)
       .then(r => {
         if(!r.ok) throw new Error('http-' + r.status);
         return r.arrayBuffer();
       })
       .then(async ab => {
         if(gen !== audioGen) return;
-
-        /* MiniMax：JSON 内 hex 编码音频 → 解码为二进制 */
-        if(prov.resp === 'json-hex'){
-          const j = JSON.parse(new TextDecoder().decode(ab));
-          const hex = pickJPath(j, prov.jsonPath || 'data.audio');
-          if(!hex) throw new Error('json-hex-fail');
-          const bin = new Uint8Array(hex.length / 2);
-          for(let i = 0; i < bin.length; i++) bin[i] = parseInt(hex.substr(i * 2, 2), 16);
-          ab = bin.buffer;
-          if(gen !== audioGen) return;
-        }
-
-        /* Google 风格 JSON 内 base64 音频（保留自定义能力） */
+        let audioUrl = null;
         if(cfg.resp === 'json'){
-          const j = JSON.parse(new TextDecoder().decode(ab));
-          let audioUrl = pickJPath(j, cfg.jpath);
-          if(audioUrl && /^https?:/.test(audioUrl)){
-            const r2 = await fetch(audioUrl);
-            if(!r2.ok) throw new Error('http-' + r2.status);
-            ab = await r2.arrayBuffer();
-          }else if(audioUrl && audioUrl.length > 100){
-            const bin = atob(audioUrl);
-            const bin2 = new Uint8Array(bin.length);
-            for(let i = 0; i < bin.length; i++) bin2[i] = bin.charCodeAt(i);
-            ab = bin2.buffer;
-          }else{
-            throw new Error('json-path-fail');
-          }
+          try{ audioUrl = pickJPath(JSON.parse(new TextDecoder().decode(ab)), cfg.jpath); }catch(e){}
+          if(!audioUrl) throw new Error('json-path-fail');
+          const r2 = await fetch(audioUrl);
+          if(!r2.ok) throw new Error('http-' + r2.status);
+          ab = await r2.arrayBuffer();
           if(gen !== audioGen) return;
         }
-
         const u = URL.createObjectURL(new Blob([ab], { type:'audio/mpeg' }));
         blobUrls.set(akey, u); trimBlobs();
         playElement(u, akey, cardId, done, gen);
@@ -1887,8 +1704,8 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
       .catch(() => {
         if(gen !== audioGen) return;
         setPlayingCard(null); fullTTSBar();
-        logWarn('API语音失败: ' + prov.name + ' 「' + text + '」，已降级为本地语音');
-        notifyFallback(prov.name + ' 接口调用失败');
+        logWarn('API语音失败: 「' + text + '」，已降级为本地语音');
+        notifyFallback('接口调用失败');
         speakLocalTTS(text, done, cardId, gen);
       });
     return;
@@ -1923,31 +1740,10 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
     })
     .catch(() => {
       if(gen !== audioGen) return;
-      /* ★ 双包互备：当前包缺该音频时先试另一个包，再降级本地语音 */
-      const altRoot = getVoicePack() === 'pack2' ? 'audio' : 'audio2';
-      const altUrl = (kind === 'word' ? altRoot + '/words/' : altRoot + '/') + encodeURIComponent(text) + '.mp3';
-      return fetchWithTimeout(altUrl, NET_TIMEOUT, null)
-        .then(ab => {
-          if(gen !== audioGen) return;
-          if(USE_WA){
-            return decodeAB(ensureCtx(), ab).then(buf => {
-              if(!buf) throw new Error('decode-fail');
-              decodedBuf.set(key, buf); trimDecoded();
-              if(gen !== audioGen) return;
-              playBuffer(buf, key, cardId, done, gen);
-            });
-          }
-          const u = URL.createObjectURL(new Blob([ab], { type:'audio/mpeg' }));
-          blobUrls.set(key, u); trimBlobs();
-          playElement(u, key, cardId, done, gen);
-        })
-        .catch(() => {
-          if(gen !== audioGen) return;
-          setPlayingCard(null); fullTTSBar();
-          logWarn('音频包加载失败: ' + kind + '「' + text + '」，已降级为本地语音');
-          notifyFallback('音频包加载失败');
-          speakLocalTTS(text, done, cardId, gen);
-        });
+      setPlayingCard(null); fullTTSBar();
+      logWarn('音频包加载失败: ' + kind + '「' + text + '」，已降级为本地语音');
+      notifyFallback('音频包加载失败');
+      speakLocalTTS(text, done, cardId, gen);
     });
 }
 
@@ -2074,42 +1870,6 @@ function applyDark(){
 if(mqDark && mqDark.addEventListener) mqDark.addEventListener('change', applyDark);
 
 /* ============== 语音选择 / 设置 ============== */
-function renderApiProvUI(){
-  const provId = getApiProv();
-  const prov = PROVIDERS[provId] || PROVIDERS.custom;
-  const sel = $('#apiProv'); if(sel) sel.value = provId;
-  const tips = $('#apiProvTips'); if(tips) tips.textContent = prov.tip || '';
-  const box = $('#apiCustomBox'); if(box) box.style.display = prov.custom ? '' : 'none';
-  /* 动态音色下拉 */
-  const exBox = $('#apiProvExtras');
-  if(exBox){
-    let html = '';
-    if(prov.voices){
-      const curVoice = localStorage.getItem(LS.apiVoiceSel) || prov.voices[0];
-      html += '<div class="d" style="margin-top:8px">② 音色：</div>';
-      html += '<select id="apiVoiceSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">';
-      prov.voices.forEach(v => {
-        html += '<option value="' + v + '"' + (v === curVoice ? ' selected' : '') + '>' + ((prov.voiceNames && prov.voiceNames[v]) || v) + '</option>';
-      });
-      html += '</select>';
-    }
-    (prov.extras || []).forEach(x => {
-      const ex = getApiExtra();
-      html += '<div class="d" style="margin-top:8px">' + x.label + '：</div>';
-      html += '<input type="text" id="extra_' + x.id + '" placeholder="' + x.ph + '" autocomplete="off" value="' + (ex[x.id] || '') + '">';
-    });
-    exBox.innerHTML = html;
-    const vs = $('#apiVoiceSel'); if(vs) vs.addEventListener('change', () => localStorage.setItem(LS.apiVoiceSel, vs.value));
-    (prov.extras || []).forEach(x => {
-      const el = $('#extra_' + x.id);
-      if(el) el.addEventListener('change', () => {
-        const ex = getApiExtra();
-        ex[x.id] = el.value.trim();
-        try{ localStorage.setItem(LS.apiExtra, JSON.stringify(ex)); }catch(e){}
-      });
-    });
-  }
-}
 function syncSetupUI(){
   const cur = getVoiceSrc();
   document.querySelectorAll('.vopt').forEach(o => {
@@ -2118,7 +1878,6 @@ function syncSetupUI(){
     o.querySelector('input').checked = on;
   });
   $('#apiRow').classList.toggle('show', cur === 'api');
-  renderApiProvUI();
   $('#apiBase').value = localStorage.getItem(LS.apiBase) || '';
   $('#apiKey').value = localStorage.getItem(LS.apiKey) || '';
   $('#apiKeyIn').value = localStorage.getItem(LS.apiKeyIn) || 'none';
@@ -2126,7 +1885,6 @@ function syncSetupUI(){
   $('#apiResp').value = localStorage.getItem(LS.apiResp) || 'audio';
   $('#apiJPath').value = localStorage.getItem(LS.apiJPath) || '';
   $('#darkSel').value = localStorage.getItem(LS.dark) || 'auto';
-  const packSel = $('#packSel'); if(packSel) packSel.value = getVoicePack();
   const first = S.firstRun;
   if($('#setupExport')) $('#setupExport').style.display = first ? 'none' : '';
   if($('#setupImport')) $('#setupImport').style.display = first ? 'none' : '';
@@ -2143,37 +1901,15 @@ function saveSetup(){
   const v = sel ? sel.value : 'pack';
   localStorage.setItem(LS.voice, v);
   localStorage.setItem(LS.dark, $('#darkSel').value);
-  const ps2 = $('#packSel'); if(ps2) localStorage.setItem(LS.pack2, ps2.value === 'pack2' ? '1' : '0');
   applyDark();
   if(v === 'api'){
-    /* 提供商选择 */
-    const provSel = $('#apiProv');
-    const provId = provSel ? provSel.value : 'deepseek';
-    localStorage.setItem(LS.apiProv, provId);
-    const prov = PROVIDERS[provId] || PROVIDERS.custom;
-    /* 音色 */
-    const vs = $('#apiVoiceSel');
-    if(vs && vs.value) localStorage.setItem(LS.apiVoiceSel, vs.value);
-    /* extras（GroupId / Region 等） */
-    (prov.extras || []).forEach(x => {
-      const el = $('#extra_' + x.id);
-      if(el){
-        const ex = getApiExtra();
-        ex[x.id] = el.value.trim();
-        try{ localStorage.setItem(LS.apiExtra, JSON.stringify(ex)); }catch(e){}
-      }
-    });
-    /* Key */
+    const b = $('#apiBase').value.trim();
+    if(b) localStorage.setItem(LS.apiBase, b);
     localStorage.setItem(LS.apiKey, $('#apiKey').value.trim());
-    /* 自定义模式才保存模板参数 */
-    if(prov.custom){
-      const b = $('#apiBase').value.trim();
-      if(b) localStorage.setItem(LS.apiBase, b);
-      localStorage.setItem(LS.apiKeyIn, $('#apiKeyIn').value);
-      localStorage.setItem(LS.apiKeyName, $('#apiKeyName').value.trim());
-      localStorage.setItem(LS.apiResp, $('#apiResp').value);
-      localStorage.setItem(LS.apiJPath, $('#apiJPath').value.trim());
-    }
+    localStorage.setItem(LS.apiKeyIn, $('#apiKeyIn').value);
+    localStorage.setItem(LS.apiKeyName, $('#apiKeyName').value.trim());
+    localStorage.setItem(LS.apiResp, $('#apiResp').value);
+    localStorage.setItem(LS.apiJPath, $('#apiJPath').value.trim());
   }
   ckSet(CK.setup, '1');
   $('#mSetup').classList.remove('show');
@@ -2548,10 +2284,6 @@ document.querySelectorAll('.vopt').forEach(o => {
     o.querySelector('input').checked = true;
     $('#apiRow').classList.toggle('show', o.dataset.v === 'api');
   });
-});
-bind('#apiProv', 'change', () => {
-  localStorage.setItem(LS.apiProv, $('#apiProv').value);
-  renderApiProvUI();
 });
 bind('#setupExport', 'click', exportData);
 bind('#setupImport', 'click', () => $('#fileImport').click());
