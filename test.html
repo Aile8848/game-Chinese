@@ -282,7 +282,7 @@ body.dark .modebox .d{color:#A89878}
       <div class="logo">字</div>
       <div>
         <h1>汉字拼音配对消消乐</h1>
-        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.3.1</div>
+        <div class="sub">人教部编版 1—6 年级生字表 · 点字配音，配对消除 · v5.3.2-test（双语音包+衔接优化）</div>
       </div>
     </div>
     <div class="tools">
@@ -420,6 +420,12 @@ body.dark .modebox .d{color:#A89878}
       <div class="d" style="margin-top:8px">常见示例：OpenAI 填 <b>https://api.openai.com/v1/audio/speech?text={text}</b> + Bearer Key（注意该接口还需 model/voice 等参数，请按官方文档补全）。</div>
     </div>
   </label>
+
+  <div class="d" style="margin-top:14px;text-align:center">🎙️ 语音包（音频包模式生效）：</div>
+  <select id="packSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
+    <option value="pack1">经典包（Edge TTS · 现有音色）</option>
+    <option value="pack2">DeepSeek 包（海星女声 · 新）</option>
+  </select>
 
   <div class="d" style="margin-top:14px;text-align:center">🌙 暗黑模式：</div>
   <select id="darkSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
@@ -590,6 +596,7 @@ const LS = {
   apiResp: 'hzpy_apiresp_v1',
   apiJPath: 'hzpy_apijpath_v1',
   dark: 'hzpy_dark_v1',
+  pack2: 'hzpy_pack2_v1',
   dataMode: 'hzpy_datamode_v1'
 };
 const CK = { setup: 'hzpy_setup_v6', banner: 'hzpy_notice_v15', guide: 'hzpy_guide_v15' };
@@ -1202,7 +1209,7 @@ function playOkSequence(p, onDone){
       setTimeout(() => {
         if(gen !== audioGen) return;
         speakItem('word', p.w, null, () => { if(gen === audioGen) onDone && onDone(); }, gen);
-      }, 80);
+      }, 30);
     }, gen);
     return;
   }
@@ -1225,7 +1232,7 @@ function playOkSequence(p, onDone){
         if(gen !== audioGen) return;
         const wBuf = decodedBuf.get(wKey);
         if(wBuf){
-          const when = Math.max(charEnd + 0.12, ctx.currentTime + 0.02);
+          const when = Math.max(charEnd + 0.05, ctx.currentTime + 0.02);
           playBuffer(wBuf, wKey, null, () => { if(gen === audioGen) onDone && onDone(); }, gen, when);
         }else{
           const delay = Math.max(0, (charEnd - ctx.currentTime) * 1000);
@@ -1243,7 +1250,7 @@ function playOkSequence(p, onDone){
       setTimeout(() => {
         if(gen !== audioGen) return;
         speakItem('word', p.w, null, () => { if(gen === audioGen) onDone && onDone(); }, gen);
-      }, 80);
+      }, 30);
     }, gen);
   });
 }
@@ -1409,8 +1416,10 @@ const DEC_TIMEOUT = 15000;
 
 function packKey(kind, text){ return kind + ':' + text; }
 function packUrl(kind, text){
-  return (kind === 'word' ? 'audio/words/' : 'audio/') + encodeURIComponent(text) + '.mp3';
+  const root = getVoicePack() === 'pack2' ? 'audio2' : 'audio';
+  return (kind === 'word' ? root + '/words/' : root + '/') + encodeURIComponent(text) + '.mp3';
 }
+function getVoicePack(){ return localStorage.getItem(LS.pack2) === '1' ? 'pack2' : 'pack1'; }
 function trimDecoded(){
   if(decodedBuf.size <= MAX_CACHE) return;
   const excess = decodedBuf.size - MAX_CACHE;
@@ -1740,10 +1749,31 @@ function speakItem(kind, text, cardId, onEndSeq, genIn){
     })
     .catch(() => {
       if(gen !== audioGen) return;
-      setPlayingCard(null); fullTTSBar();
-      logWarn('音频包加载失败: ' + kind + '「' + text + '」，已降级为本地语音');
-      notifyFallback('音频包加载失败');
-      speakLocalTTS(text, done, cardId, gen);
+      /* ★ 双包互备：当前包缺该音频时先试另一个包，再降级本地语音 */
+      const altRoot = getVoicePack() === 'pack2' ? 'audio' : 'audio2';
+      const altUrl = (kind === 'word' ? altRoot + '/words/' : altRoot + '/') + encodeURIComponent(text) + '.mp3';
+      return fetchWithTimeout(altUrl, NET_TIMEOUT, null)
+        .then(ab => {
+          if(gen !== audioGen) return;
+          if(USE_WA){
+            return decodeAB(ensureCtx(), ab).then(buf => {
+              if(!buf) throw new Error('decode-fail');
+              decodedBuf.set(key, buf); trimDecoded();
+              if(gen !== audioGen) return;
+              playBuffer(buf, key, cardId, done, gen);
+            });
+          }
+          const u = URL.createObjectURL(new Blob([ab], { type:'audio/mpeg' }));
+          blobUrls.set(key, u); trimBlobs();
+          playElement(u, key, cardId, done, gen);
+        })
+        .catch(() => {
+          if(gen !== audioGen) return;
+          setPlayingCard(null); fullTTSBar();
+          logWarn('音频包加载失败: ' + kind + '「' + text + '」，已降级为本地语音');
+          notifyFallback('音频包加载失败');
+          speakLocalTTS(text, done, cardId, gen);
+        });
     });
 }
 
@@ -1885,6 +1915,7 @@ function syncSetupUI(){
   $('#apiResp').value = localStorage.getItem(LS.apiResp) || 'audio';
   $('#apiJPath').value = localStorage.getItem(LS.apiJPath) || '';
   $('#darkSel').value = localStorage.getItem(LS.dark) || 'auto';
+  const packSel = $('#packSel'); if(packSel) packSel.value = getVoicePack();
   const first = S.firstRun;
   if($('#setupExport')) $('#setupExport').style.display = first ? 'none' : '';
   if($('#setupImport')) $('#setupImport').style.display = first ? 'none' : '';
@@ -1901,6 +1932,7 @@ function saveSetup(){
   const v = sel ? sel.value : 'pack';
   localStorage.setItem(LS.voice, v);
   localStorage.setItem(LS.dark, $('#darkSel').value);
+  const ps2 = $('#packSel'); if(ps2) localStorage.setItem(LS.pack2, ps2.value === 'pack2' ? '1' : '0');
   applyDark();
   if(v === 'api'){
     const b = $('#apiBase').value.trim();

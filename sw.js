@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   if(req.method !== 'GET') return;
   const url = new URL(req.url);
   if(url.origin !== self.location.origin) return;
-  if(url.pathname.indexOf('/audio/') >= 0) return;   // 音频交给 IndexedDB 管
+  if(url.pathname.indexOf('/audio') >= 0) return;   // 音频（audio/ 与 audio2/ 双包）交给 IndexedDB 管
 
   /* 页面导航：优先网络，断网回退缓存 */
   if(req.mode === 'navigate'){
