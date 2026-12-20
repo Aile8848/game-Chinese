@@ -413,7 +413,7 @@ const ZKU = {
 
 ## 📌 更新日志
 
-### v5.3.3（测试中，test.html）
+### v5.3.3
 - 📦 **双语音包**：新增 DeepSeek 包（海星女声 stella，5476 个音频，audio2/），设置中与经典包（Edge TTS）一键切换；双包互备——所选包缺音频自动用另一包顶上
 - 🎙️ **多提供商 TTS 预设适配**：第三方语音 API 从「手动填完整模板」升级为「选提供商 + 填 Key」两步出声；预置 DeepSeek / OpenAI / Groq / 硅基流动 / MiniMax / Azure 六家（各含中文音色列表），自定义模式保留
 - ⚙️ 新增按提供商动态渲染的设置界面（MiniMax 需 GroupId、Azure 需 Region 等扩展项按需显示）
