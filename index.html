@@ -141,6 +141,12 @@ body.hell .card.playing{border-color:var(--hell);box-shadow:0 0 0 5px rgba(226,6
 canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
 .foot{text-align:center;color:#BCA88C;font-size:12px;margin-top:22px;line-height:1.8}
 .sitefoot{margin-top:26px;padding:20px 16px 18px;background:var(--panel);border:2px solid var(--line);border-radius:24px;text-align:center;box-shadow:0 4px 0 #F3E6CC}
+.sitefoot .friendrow{font-size:13px;color:var(--ink2);margin-bottom:8px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.sitefoot .friendlink{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--brand-d);text-decoration:none;border-bottom:2px dashed #F3C68E;transition:.15s;padding:2px 4px;border-radius:8px}
+.sitefoot .friendlink:hover{background:#FFF3DE;border-bottom-color:var(--brand-d)}
+.sitefoot .friendlink:active{transform:translateY(1px)}
+body.dark .sitefoot .friendrow{border-bottom-color:#3E3527}
+body.dark .sitefoot .friendlink:hover{background:#262017}
 .sitefoot .cr{font-size:13px;font-weight:700;color:var(--ink2);line-height:1.9}
 .sitefoot .cr b{color:var(--ink)}
 .sitefoot .mailrow{font-size:13px;color:var(--ink2);margin-top:6px}
@@ -163,12 +169,27 @@ body.dark .btn-ifdian:active{box-shadow:0 1px 0 #5B32B8}
 .loadbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD166,var(--brand));transition:width .25s}
 .faillist{margin-top:12px;padding:12px 14px;background:#FFF6EC;border:2px solid var(--line);border-radius:16px;font-size:13px;color:var(--err);line-height:1.9;max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-all}
 .failurl{margin-top:4px;padding:8px 10px;background:#F7F2E8;border-radius:10px;font-size:11px;color:var(--ink2);line-height:1.7;max-height:100px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+/* ===== 设置弹窗分区卡片 ===== */
+.secbox{background:#FFFDF6;border:2px solid var(--line);border-radius:20px;padding:14px 14px 15px;margin:14px 0 0}
+.secbox .secttl{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.secbox .secttl .si{width:30px;height:30px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFF1D9,#FFE3B8);border-radius:10px;font-size:16px;box-shadow:inset 0 -2px 0 rgba(243,198,142,.55)}
+.secbox .secd{font-size:12px;color:var(--ink2);margin:2px 0 6px;line-height:1.55}
+.secbox select,.secbox input[type=text]{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+.secbox select:focus,.secbox input[type=text]:focus{outline:none;border-color:var(--brand)}
+body.dark .secbox{background:#211B13;border-color:#3E3527}
+body.dark .secbox .secttl{color:#F0E6D2}
+body.dark .secbox .secttl .si{background:linear-gradient(180deg,#3A2E1C,#33281690);box-shadow:inset 0 -2px 0 rgba(62,53,39,.8)}
+body.dark .secbox select,body.dark .secbox input[type=text]{background:#2B2317;border-color:#4A4030;color:#F0E6D2}
 .vopt{display:block;background:#FFF9EF;border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;cursor:pointer;transition:.15s}
 .vopt:hover{border-color:var(--brand)}
 .vopt.on{border-color:var(--brand-d);background:#FFEFDA;box-shadow:0 3px 0 #F3C68E}
 .vopt input{width:17px;height:17px;accent-color:var(--brand);vertical-align:-3px;margin-right:8px;cursor:pointer}
 .vopt b{font-size:16px}
 .vopt .d{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6}
+.vopt .pill{display:inline-block;font-size:11px;font-weight:800;color:#B4690E;background:#FFE9C8;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+body.dark .vopt .pill{background:#3A2E1C;color:#F3C68E}
+.apibox{display:none;background:#FFF6EC;border:2px dashed #E8C89A;border-radius:16px;padding:4px 12px 12px;margin-top:10px}
+.apibox.show{display:block}
 .apirow{display:none;margin-top:4px}
 .apirow.show{display:block}
 .apirow input{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);margin-top:6px}
@@ -227,6 +248,7 @@ body.dark .witem{background:#262017;border-color:#3E3527}
 body.dark .witem.cleared{background:#1C2A20;border-color:#2E5A40}
 body.dark .vopt{background:#262017;border-color:#3E3527}
 body.dark .vopt.on{background:#3A2E1C;border-color:#E07E14;box-shadow:0 3px 0 #2A2214}
+body.dark .apibox{background:#262017;border-color:#5A4A30}
 body.dark .vopt .d{color:#A89878}
 body.dark .apirow input,body.dark .apirow select{background:#1E1A14;color:var(--ink);border-color:#3E3527}
 body.dark .loadbar{background:#33291A;border-color:#3E3527}
@@ -324,6 +346,7 @@ body.dark .modebox .d{color:#A89878}
   </div>
 
   <div class="sitefoot">
+    <div class="friendrow">友情链接：<a class="friendlink" href="https://www.leci04.top" target="_blank" rel="noopener" title="Aile＆Leci 的小站">🏠 Aile＆Leci 的小站</a></div>
     <div class="cr">© 2026 Aile＆Leci · 保留所有权利
       <a class="repo" href="https://github.com/Aile8848/game-Chinese" target="_blank" rel="noopener" title="GitHub 开源仓库">
         <svg viewBox="0 0 16 16" width="17" height="17" style="flex:none;fill:currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -381,79 +404,93 @@ body.dark .modebox .d{color:#A89878}
 </div></div>
 
 <div class="mask" id="mSetup"><div class="modal" style="max-width:520px">
-  <div class="guide-em">🎙️</div>
-  <div class="guide-hd" id="setupTitle">选择朗读方式</div>
-  <div class="tip">选好后点「保存」，随时可以在 ⚙️ 设置里修改</div>
+  <div class="guide-em">⚙️</div>
+  <div class="guide-hd" id="setupTitle">设置</div>
+  <div class="tip">改好后点底部「保存」，随时可以再改</div>
 
-  <label class="vopt" data-v="pack">
-    <input type="radio" name="vsrc" value="pack" checked>
-    <b>📦 音频包（推荐）</b>
-    <div class="d">使用网站内置的真人语音音频文件，音质最好、响应最快。首次使用会预下载本局音频，之后自动使用本机缓存，也可以随时取消。</div>
-  </label>
-  <label class="vopt" data-v="tts">
-    <input type="radio" name="vsrc" value="tts">
-    <b>🖥️ 本地语音（浏览器自带）</b>
-    <div class="d">使用设备系统自带的语音合成，无需下载任何音频，但不同设备音色差异较大，部分设备可能没有中文语音。</div>
-  </label>
-  <label class="vopt" data-v="api">
-    <input type="radio" name="vsrc" value="api">
-    <b>☁️ 第三方语音 API（进阶）</b>
-    <div class="d">调用任意在线 TTS 接口。此为进阶功能，参数请以你的服务商文档为准；失败时自动降级为本地语音。普通用户请选「音频包」。</div>
-    <div class="apirow" id="apiRow">
-      <div class="d" style="margin-top:8px">① 选择提供商（填 Key 即可，参数已预置）：</div>
-      <select id="apiProv" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
-        <option value="deepseek">DeepSeek（国内直连 · 海星女声/暗潮男声）</option>
-        <option value="openai">OpenAI（tts-1 · 六种音色）</option>
-        <option value="groq">Groq（PlayAI · 有免费额度）</option>
-        <option value="siliconflow">硅基流动（国内直连 · CosyVoice · 有免费模型）</option>
-        <option value="minimax">MiniMax（国内 · 中文效果顶级 · 需 GroupId）</option>
-        <option value="azure">Azure 语音（企业级 · 需 Region）</option>
-        <option value="custom">自定义（高级：完整模板）</option>
-      </select>
-      <div id="apiProvTips" class="d" style="margin-top:6px"></div>
-      <div id="apiProvExtras"></div>
+  <div class="secbox">
+    <div class="secttl"><span class="si">🎙️</span>朗读语音</div>
+    <div class="secd">选择游戏里读字读词的声音来源</div>
+    <label class="vopt" data-v="pack">
+      <input type="radio" name="vsrc" value="pack" checked>
+      <b>📦 音频包</b><span class="pill">推荐</span>
+      <div class="d">内置真人语音，音质最好、响应最快。首次使用会预下载本局音频，之后走本机缓存。</div>
+    </label>
+    <label class="vopt" data-v="tts">
+      <input type="radio" name="vsrc" value="tts">
+      <b>🖥️ 本地语音</b>
+      <div class="d">浏览器自带语音合成，无需下载，但不同设备音色差异大，部分设备可能没有中文语音。</div>
+    </label>
+    <label class="vopt" data-v="api">
+      <input type="radio" name="vsrc" value="api">
+      <b>☁️ 第三方语音 API</b><span class="pill">进阶</span>
+      <div class="d">调用在线 TTS 接口，失败自动降级本地语音。普通用户请选「音频包」。</div>
+      <div class="apibox" id="apiRow">
+        <div class="d" style="margin-top:8px">① 选择提供商（填 Key 即可，参数已预置）：</div>
+        <select id="apiProv">
+          <option value="deepseek">DeepSeek（国内直连 · 海星女声/暗潮男声）</option>
+          <option value="openai">OpenAI（tts-1 · 六种音色）</option>
+          <option value="groq">Groq（PlayAI · 有免费额度）</option>
+          <option value="siliconflow">硅基流动（国内直连 · CosyVoice · 有免费模型）</option>
+          <option value="minimax">MiniMax（国内 · 中文效果顶级 · 需 GroupId）</option>
+          <option value="azure">Azure 语音（企业级 · 需 Region）</option>
+          <option value="custom">自定义（高级：完整模板）</option>
+        </select>
+        <div id="apiProvTips" class="d" style="margin-top:6px"></div>
+        <div id="apiProvExtras"></div>
 
-      <div id="apiCustomBox" style="display:none">
-      <div class="d" style="margin-top:8px">① 接口地址模板，用 <b>{text}</b> 表示要读的文字：</div>
-      <input type="text" id="apiBase" placeholder="https://api.example.com/tts?text={text}&voice=alloy" autocomplete="off">
-      <div class="d" style="margin-top:8px">② API Key（可选，也可直接写在上面模板里）：</div>
-      <input type="text" id="apiKey" placeholder="留空表示无需鉴权" autocomplete="off">
-      <div class="d" style="margin-top:8px">③ Key 放在哪里：</div>
-      <select id="apiKeyIn" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
-        <option value="none">不发送（Key 已写在模板里，或无需鉴权）</option>
-        <option value="header">请求头 Authorization: Bearer（OpenAI 等常用）</option>
-        <option value="query">URL 参数（参数名在下方填写，如 key / token）</option>
-      </select>
-      <input type="text" id="apiKeyName" placeholder="URL 参数名（仅「URL 参数」时生效，默认 key）" autocomplete="off" style="margin-top:6px">
-      <div class="d" style="margin-top:8px">④ 接口返回什么：</div>
-      <select id="apiResp" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
-        <option value="audio">直接返回音频文件（mp3 / wav 等）</option>
-        <option value="json">返回 JSON，其中包含音频地址</option>
-      </select>
-      <input type="text" id="apiJPath" placeholder="JSON 取值路径，如 data.url 或 list.0.url（仅「JSON」时生效）" autocomplete="off" style="margin-top:6px">
-      <div class="d" style="margin-top:8px">常见示例：OpenAI 填 <b>https://api.openai.com/v1/audio/speech?text={text}</b> + Bearer Key（注意该接口还需 model/voice 等参数，请按官方文档补全）。</div>
-      </div><!-- /apiCustomBox -->
+        <div id="apiCustomBox" style="display:none">
+        <div class="d" style="margin-top:8px">① 接口地址模板，用 <b>{text}</b> 表示要读的文字：</div>
+        <input type="text" id="apiBase" placeholder="https://api.example.com/tts?text={text}&voice=alloy" autocomplete="off">
+        <div class="d" style="margin-top:8px">② API Key（可选，也可直接写在上面模板里）：</div>
+        <input type="text" id="apiKey" placeholder="留空表示无需鉴权" autocomplete="off">
+        <div class="d" style="margin-top:8px">③ Key 放在哪里：</div>
+        <select id="apiKeyIn">
+          <option value="none">不发送（Key 已写在模板里，或无需鉴权）</option>
+          <option value="header">请求头 Authorization: Bearer（OpenAI 等常用）</option>
+          <option value="query">URL 参数（参数名在下方填写，如 key / token）</option>
+        </select>
+        <input type="text" id="apiKeyName" placeholder="URL 参数名（仅「URL 参数」时生效，默认 key）" autocomplete="off" style="margin-top:6px">
+        <div class="d" style="margin-top:8px">④ 接口返回什么：</div>
+        <select id="apiResp">
+          <option value="audio">直接返回音频文件（mp3 / wav 等）</option>
+          <option value="json">返回 JSON，其中包含音频地址</option>
+        </select>
+        <input type="text" id="apiJPath" placeholder="JSON 取值路径，如 data.url 或 list.0.url（仅「JSON」时生效）" autocomplete="off" style="margin-top:6px">
+        <div class="d" style="margin-top:8px">常见示例：OpenAI 填 <b>https://api.openai.com/v1/audio/speech?text={text}</b> + Bearer Key（注意该接口还需 model/voice 等参数，请按官方文档补全）。</div>
+        </div><!-- /apiCustomBox -->
+      </div>
+    </label>
+  </div>
+
+  <div class="secbox">
+    <div class="secttl"><span class="si">🎨</span>外观与语音包</div>
+    <div class="secd">换语音包立即生效；暗色跟随系统最省心</div>
+    <div class="d" style="margin-top:6px;font-weight:700;font-size:13px">🎙️ 语音包（音频包模式生效）</div>
+    <select id="packSel">
+      <option value="pack1">经典包（Edge TTS · 现有音色）</option>
+      <option value="pack2">DeepSeek 包（海星女声 · 新）</option>
+    </select>
+    <div class="d" style="margin-top:10px;font-weight:700;font-size:13px">🌙 暗黑模式</div>
+    <select id="darkSel">
+      <option value="auto">跟随系统</option>
+      <option value="light">始终浅色</option>
+      <option value="dark">始终深色</option>
+    </select>
+  </div>
+
+  <div class="secbox">
+    <div class="secttl"><span class="si">🗂️</span>数据管理</div>
+    <div class="secd">错题本备份与运行日志</div>
+    <div class="mbtns" style="margin-top:8px;justify-content:flex-start">
+      <button class="btn ghost small" id="setupExport" style="display:none">📤 导出数据</button>
+      <button class="btn ghost small" id="setupImport" style="display:none">📥 导入数据</button>
+      <button class="btn ghost small" id="setupLog" style="display:none">📋 导出日志</button>
     </div>
-  </label>
-
-  <div class="d" style="margin-top:14px;text-align:center">🎙️ 语音包（音频包模式生效）：</div>
-  <select id="packSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
-    <option value="pack1">经典包（Edge TTS · 现有音色）</option>
-    <option value="pack2">DeepSeek 包（海星女声 · 新）</option>
-  </select>
-
-  <div class="d" style="margin-top:14px;text-align:center">🌙 暗黑模式：</div>
-  <select id="darkSel" style="width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)">
-    <option value="auto">跟随系统</option>
-    <option value="light">始终浅色</option>
-    <option value="dark">始终深色</option>
-  </select>
+  </div>
 
   <div class="mbtns">
-    <button class="btn ghost small" id="setupExport" style="display:none">📤 导出数据</button>
-    <button class="btn ghost small" id="setupImport" style="display:none">📥 导入数据</button>
-    <button class="btn ghost small" id="setupLog" style="display:none">📋 导出日志</button>
-    <button class="btn" id="setupSave">保存 ▶</button>
+    <button class="btn" id="setupSave" style="min-width:200px">保存 ▶</button>
   </div>
   <input type="file" id="fileImport" accept=".json,application/json" hidden>
 </div></div>
