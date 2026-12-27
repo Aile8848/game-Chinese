@@ -220,6 +220,29 @@ body.dark .exprow input{border-color:#5A4A30;background:#262017}
 body.dark .exprow{background:#262017;border-color:#3E3527}
 body.dark .exprow:hover{border-color:#E07E14}
 body.dark .exprow .warn{background:#3A2E1C;color:#F3C68E}
+/* Pretty Select：原 select 隐藏（JS 读写兼容），自绘按钮与弹出列表 */
+.pvs-wrap{position:relative;width:100%}
+.pvs-src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px}
+.pvs-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;transition:.15s;text-align:left}
+.pvs-btn:hover{border-color:var(--brand)}
+.pvs-btn.on{border-color:var(--brand);box-shadow:0 0 0 4px rgba(255,158,44,.14)}
+.pvs-btn::after{content:'';width:11px;height:7px;flex:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23A97B36' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:center;background-size:13px;transition:.2s}
+.pvs-btn.on::after{transform:rotate(180deg)}
+.pvs-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvs-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--panel);border:2px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(120,80,30,.22);padding:6px;z-index:20;max-height:240px;overflow:auto;animation:pvsIn .16s ease}
+.pvs-list.on{display:block}
+@keyframes pvsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pvs-item{padding:10px 12px;border-radius:11px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:.12s;line-height:1.45}
+.pvs-item:hover{background:#FFF3DE}
+.pvs-item.on{background:#FFEFDA;color:#B4690E;font-weight:800}
+.pvs-item.dis{opacity:.45;cursor:not-allowed}
+body.dark .pvs-btn{background:#2B2317;border-color:#4A4030;color:#F0E6D2}
+body.dark .pvs-btn:hover{border-color:#E07E14}
+body.dark .pvs-btn::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23F3C68E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+body.dark .pvs-list{background:#211B13;border-color:#4A4030;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+body.dark .pvs-item{color:#F0E6D2}
+body.dark .pvs-item:hover{background:#33281690}
+body.dark .pvs-item.on{background:#3A2E1C;color:#F3C68E}
 /* 分区依次浮现 + 弹窗淡入 */
 @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #mSetup .secbox{animation:riseIn .38s ease backwards}
@@ -2864,9 +2887,67 @@ document.addEventListener('keydown', e => {
   if(S.winShown && S.matched >= PAIR_N){ $('#mWin').classList.add('show'); }
 });
 
+/* ---------- Pretty Select：全部 <select> 自绘下拉（v5.3.4 内增补） ---------- */
+const PVS = 'pvs';
+function pvsBuild(sel){
+  if(sel.dataset[PVS]) return;
+  sel.dataset[PVS] = '1';
+  sel.classList.add('pvs-src');
+  const wrap = document.createElement('div');
+  wrap.className = 'pvs-wrap';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'pvs-btn';
+  btn.setAttribute('aria-haspopup','listbox');
+  const txt = document.createElement('span');
+  txt.className = 'pvs-txt';
+  btn.appendChild(txt);
+  const list = document.createElement('div');
+  list.className = 'pvs-list';
+  list.setAttribute('role','listbox');
+  wrap.appendChild(btn); wrap.appendChild(list);
+  sel.parentNode.insertBefore(wrap, sel);
+  wrap.appendChild(sel);
+  function label(){ const o = sel.options[sel.selectedIndex]; return o ? o.textContent : ''; }
+  function refresh(){ txt.textContent = label(); }
+  function renderList(){
+    list.innerHTML = '';
+    [...sel.options].forEach(o => {
+      const it = document.createElement('div');
+      it.className = 'pvs-item' + (o.selected ? ' on':'') + (o.disabled ? ' dis':'');
+      it.setAttribute('role','option');
+      it.textContent = o.textContent;
+      if(!o.disabled) it.addEventListener('click', () => {
+        sel.value = o.value;
+        sel.dispatchEvent(new Event('change', {bubbles:true}));
+        close(); refresh();
+      });
+      list.appendChild(it);
+    });
+  }
+  let open = false;
+  function show(){ renderList(); list.classList.add('on'); btn.classList.add('on'); open = true; }
+  function close(){ list.classList.remove('on'); btn.classList.remove('on'); open = false; }
+  btn.addEventListener('click', e => { e.stopPropagation(); open ? close() : show(); });
+  btn.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open ? close() : show(); }
+    if(e.key === 'Escape' && open){ e.stopPropagation(); close(); }
+  });
+  document.addEventListener('click', e => { if(open && !wrap.contains(e.target)) close(); });
+  sel.addEventListener('change', refresh);
+  setInterval(refresh, 800);
+  refresh();
+}
+function pvsScan(root){
+  (root || document).querySelectorAll('select').forEach(pvsBuild);
+}
 /* ---------- 启动 ---------- */
 logEnv();
 initVoice(); applyDark(); renderGrades(); updateOnline();
+pvsScan();                                   /* Pretty Select：接管全部原生下拉 */
+new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => {
+  if(n.nodeType === 1){ if(n.tagName === 'SELECT') pvsBuild(n); else if(n.querySelectorAll) n.querySelectorAll('select').forEach(pvsBuild); }
+}))).observe(document.body, {childList:true, subtree:true});   /* 动态生成的 select（音色下拉等）也接管 */
 if(typeof ZKU === 'undefined' || !ZKU){
   logError('字库 zku-data.js 未加载，游戏无法出题');
   var boardEl = document.getElementById('board');
