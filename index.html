@@ -140,7 +140,17 @@ body.dark #mNotice .notice-ck input{border-color:#5A4A30;background:#262017}
 .tip{text-align:center;color:var(--ink2);font-size:14px}
 .mbtns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 .autorow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;margin-bottom:-4px;font-size:13px;color:var(--ink2);font-weight:600;cursor:pointer;user-select:none;font-variant-numeric:tabular-nums}
-.autorow input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer;margin:0}
+.autorow input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid #D9B98A;border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s;margin:0;flex:none}
+.autorow input:checked{background:var(--brand);border-color:var(--brand-d);box-shadow:0 1px 4px rgba(240,124,30,.35)}
+.autorow input:checked::after{content:'';position:absolute;left:4.5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.autorow:has(input:checked){color:var(--ink)}
+body.dark .autorow input{border-color:#5A4A30;background:#262017}
+/* ===== 全局原生控件兜底：任何漏网的 checkbox/radio 都套用主题 ===== */
+input[type=checkbox],input[type=radio]{accent-color:var(--brand)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid #D9B98A;border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s;flex:none;vertical-align:-4px}
+input[type=checkbox]:checked{background:var(--brand);border-color:var(--brand-d);box-shadow:0 1px 4px rgba(240,124,30,.35)}
+input[type=checkbox]:checked::after{content:'';position:absolute;left:4.5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+body.dark input[type=checkbox]{border-color:#5A4A30;background:#262017}
 .toast{position:fixed;left:50%;top:22%;transform:translateX(-50%) scale(.9);z-index:120;pointer-events:none;background:#fff;border:3px solid #F6C7B6;border-radius:26px;padding:16px 24px;text-align:center;box-shadow:0 14px 34px rgba(150,70,40,.24);opacity:0;transition:.18s}
 .toast.show{opacity:1;transform:translateX(-50%) scale(1)}
 .toast .th{font-size:20px;font-weight:800;color:var(--err)}
@@ -231,7 +241,12 @@ body.dark .exprow .warn{background:#3A2E1C;color:#F3C68E}
 .pvs-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvs-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--panel);border:2px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(120,80,30,.22);padding:6px;z-index:20;max-height:240px;overflow:auto;animation:pvsIn .16s ease}
 .pvs-list.on{display:block}
+.pvs-wrap.up .pvs-list{top:auto;bottom:calc(100% + 6px);animation:pvsInUp .16s ease}
 @keyframes pvsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pvsInUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 布局补偿：原 select 隐藏后由 wrap 接管原布局职责 */
+.setrow .pvs-wrap{flex:1}
+.modebox .pvs-wrap,.packbox .pvs-wrap{margin-top:6px}
 .pvs-item{padding:10px 12px;border-radius:11px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:.12s;line-height:1.45}
 .pvs-item:hover{background:#FFF3DE}
 .pvs-item.on{background:#FFEFDA;color:#B4690E;font-weight:800}
@@ -2926,7 +2941,15 @@ function pvsBuild(sel){
     });
   }
   let open = false;
-  function show(){ renderList(); list.classList.add('on'); btn.classList.add('on'); open = true; }
+  function show(){
+    renderList();
+    /* 空间不足时向上弹出（modal 底部/小屏防裁剪） */
+    const r = btn.getBoundingClientRect();
+    const below = window.innerHeight - r.bottom;
+    const need = Math.min([...sel.options].length * 46 + 24, 252);
+    wrap.classList.toggle('up', below < need && r.top > below);
+    list.classList.add('on'); btn.classList.add('on'); open = true;
+  }
   function close(){ list.classList.remove('on'); btn.classList.remove('on'); open = false; }
   btn.addEventListener('click', e => { e.stopPropagation(); open ? close() : show(); });
   btn.addEventListener('keydown', e => {
