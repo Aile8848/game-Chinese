@@ -116,6 +116,21 @@ body.hell .card.playing{border-color:var(--hell);box-shadow:0 0 0 5px rgba(226,6
 #mFail{z-index:105}
 #mRest{z-index:80}
 #mSponsor{z-index:90}
+/* 站务公告：层级最高，不可 Esc/点空白跳过，勾选已阅读才能关闭 */
+#mNotice{z-index:200}
+#mNotice .notice-body{font-size:14px;line-height:1.9;color:var(--ink);text-align:left}
+#mNotice .notice-body p{margin:10px 0}
+#mNotice .notice-body .em{color:#C0392B;font-weight:800}
+#mNotice .notice-body .hl{color:#B4690E;font-weight:800;background:linear-gradient(transparent 62%,#FFE3B8 0)}
+body.dark #mNotice .notice-body .hl{color:#F3C68E;background:linear-gradient(transparent 62%,#4A3A1C 0)}
+#mNotice .notice-ck{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;cursor:pointer;user-select:none}
+#mNotice .notice-ck input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid #D9B98A;border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s;flex:none}
+#mNotice .notice-ck input:checked{background:var(--brand);border-color:var(--brand-d);box-shadow:0 1px 4px rgba(240,124,30,.35)}
+#mNotice .notice-ck input:checked::after{content:'';position:absolute;left:4.5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#mNotice .notice-ck input:not(:checked)~span, #mNotice .notice-ck:has(input:not(:checked)) span{opacity:.6}
+body.dark #mNotice .notice-ck input{border-color:#5A4A30;background:#262017}
+#noticeClose{opacity:.5;pointer-events:none;transition:.2s}
+#mNotice.agreed #noticeClose{opacity:1;pointer-events:auto}
 .modal{background:var(--panel);border-radius:32px;padding:28px 26px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(120,80,30,.3);border:3px solid var(--line);animation:in .28s;max-height:86vh;overflow:auto}
 @keyframes in{from{transform:scale(.86) translateY(18px);opacity:0}to{transform:none;opacity:1}}
 .modal h2{margin:0 0 6px;font-size:22px;text-align:center}
@@ -399,6 +414,21 @@ body.dark .modebox .d{color:#A89878}
     <button type="button" class="btn-sponsor" id="sponsorBtn">💛 赞助开发</button>
   </div>
 </div>
+
+<div class="mask" id="mNotice"><div class="modal" style="max-width:560px">
+  <div class="guide-em">📢</div>
+  <div class="guide-hd">关于网站后续的调整公告</div>
+  <div class="notice-body">
+    <p>关键词：是否长期运营、初心、一些对使用者说的话</p>
+    <p>很抱歉影响您的游戏体验强制弹出这篇文章，但是我仍然希望你能够读完<span class="em">「请交给大人查看」</span>。</p>
+    <p>感谢您一直以来的使用，也感谢你能给我时间一次次完善项目。目前项目已经基本完成（至少我也已经没有多少想法去修改了），后续将可能会降低更新频率。</p>
+    <p>其二是关于这个项目将会持续停更（20261227 起）直至 20270130，我需要在剩余的时间里把时间放在学业上（快期末了）。</p>
+    <p>关于网站后续运营的问题。首先，这个项目截止目前还在我的开发成本可承受范围内，况且我的初心也是让这个项目以无广、纯净、免费的形式提供服务，我不希望也不会提供付费和广告相关内容。这个项目本身是要靠赞助维持下去的，但如果成本持续增加我也只能停运。不过这个项目本身已经开源，其实影响不算大，我也相信在这个世界上总会有人更有能力把这个项目做得更好。<span class="hl">目前我可以保证这个项目在 20280803 之前不会关停且我会持续更新，也希望您能提供意见和建议帮助改进项目。</span></p>
+    <p>好了，这就是我这个高中牲想说的了。最后再次为影响你的游戏体验深表歉意，希望这个项目能够越来越好。</p>
+  </div>
+  <label class="notice-ck"><input type="checkbox" id="noticeAgree"><span>我已阅读，不再提示</span></label>
+  <div class="mbtns"><button class="btn" id="noticeClose">关闭</button></div>
+</div></div>
 
 <div class="mask" id="mOk"><div class="modal">
   <h2 style="color:var(--ok)">🎉 配对成功！</h2>
@@ -2771,6 +2801,22 @@ bind('#failCopy', 'click', () => {
 });
 bind('#failLog', 'click', exportLog);
 bind('#mFail', 'click', e => { if(e.target.id === 'mFail') $('#mFail').classList.remove('show'); });
+
+/* ★ 站务公告（v5.3.4）：最高层级、不可 Esc/点空白跳过、勾选已阅读才能关闭，cookie 记忆 3650 天 */
+const NOTICE_KEY = 'hzpy_announce_v1';
+bind('#noticeAgree', 'change', function(){
+  $('#mNotice').classList.toggle('agreed', this.checked);
+});
+bind('#noticeClose', 'click', function(){
+  if(!$('#noticeAgree').checked) return;
+  $('#mNotice').classList.remove('show');
+  ckSet(NOTICE_KEY, '1', 3650);
+  logInfo('站务公告已阅读确认');
+});
+/* 公告要在所有其它初始化之前最优先展示（不阻塞 JS 执行，但视觉上压住一切） */
+(function(){
+  if(!ckGet(NOTICE_KEY)) $('#mNotice').classList.add('show');
+})();
 
 /* ★ 休息提醒的三个按钮 */
 bind('#restSponsor', 'click', () => {
