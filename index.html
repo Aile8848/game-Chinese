@@ -926,11 +926,12 @@ function openIDB(){
   if(idbBroken || !window.indexedDB) return Promise.reject(new Error('no-idb'));
   return new Promise((res, rej) => {
     let req;
-    try { req = indexedDB.open(IDB_NAME, 1); }
+    try { req = indexedDB.open(IDB_NAME, 2); }
     catch(e){ idbBroken = true; rej(e); return; }
     req.onupgradeneeded = e => {
       const db = e.target.result;
       if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, {keyPath:'k'});
+      else e.target.transaction.objectStore(IDB_STORE).clear();
     };
     req.onsuccess = e => { idbDb = e.target.result; res(idbDb); };
     req.onerror = e => {
