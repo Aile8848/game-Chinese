@@ -178,7 +178,15 @@ body.dark .btn-ifdian:active{box-shadow:0 1px 0 #5B32B8}
 .secbox .secttl .si{width:30px;height:30px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFF1D9,#FFE3B8);border-radius:10px;font-size:16px;box-shadow:inset 0 -2px 0 rgba(243,198,142,.55)}
 .secbox .secd{font-size:12px;color:var(--ink2);margin:2px 0 6px;line-height:1.55}
 .secbox select,.secbox input[type=text]{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+.secbox select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23A97B36' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;background-size:13px;padding-right:36px;cursor:pointer}
 .secbox select:focus,.secbox input[type=text]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(255,158,44,.14)}
+body.dark .secbox select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23F3C68E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+/* 语音包子选择框（跟随「音频包」卡片显隐，同 apibox 家族） */
+.packbox{display:none;background:#FFF6EC;border:2px dashed #E8C89A;border-radius:16px;padding:4px 12px 12px;margin-top:10px}
+.packbox.show{display:block}
+.packbox select{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);margin-top:6px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23A97B36' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;background-size:13px;padding-right:36px;cursor:pointer}
+body.dark .packbox{background:#262017;border-color:#5A4A30}
+body.dark .packbox select{background:#2B2317;border-color:#4A4030;color:#F0E6D2;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23F3C68E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
 /* 设置内子行：左标签+右控件，行间虚线分隔 */
 .setrow{display:flex;align-items:center;gap:10px;padding:9px 0}
 .setrow+.setrow{border-top:1px dashed var(--line)}
@@ -189,7 +197,10 @@ body.dark .setrow+.setrow{border-top-color:#3E3527}
 .expopts{margin:8px 0 2px}
 .exprow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);padding:7px 10px;margin:4px 0;background:#FFF9EF;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:.15s}
 .exprow:hover{border-color:var(--brand)}
-.exprow input{width:16px;height:16px;accent-color:var(--brand);flex:none;cursor:pointer}
+.exprow input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid #D9B98A;border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s;flex:none}
+.exprow input:checked{background:var(--brand);border-color:var(--brand-d);box-shadow:0 1px 4px rgba(240,124,30,.35)}
+.exprow input:checked::after{content:'';position:absolute;left:4.5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+body.dark .exprow input{border-color:#5A4A30;background:#262017}
 .exprow .warn{margin-left:auto;font-size:11px;font-weight:800;color:#B4690E;background:#FFE9C8;border-radius:999px;padding:1px 8px;white-space:nowrap}
 body.dark .exprow{background:#262017;border-color:#3E3527}
 body.dark .exprow:hover{border-color:#E07E14}
@@ -210,7 +221,11 @@ body.dark .secbox select,body.dark .secbox input[type=text]{background:#2B2317;b
 .vopt{display:block;background:#FFF9EF;border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;cursor:pointer;transition:.15s}
 .vopt:hover{border-color:var(--brand);transform:translateY(-1px)}
 .vopt.on{border-color:var(--brand-d);background:#FFEFDA;box-shadow:0 3px 0 #F3C68E}
-.vopt input{width:17px;height:17px;accent-color:var(--brand);vertical-align:-3px;margin-right:8px;cursor:pointer}
+.vopt input{appearance:none;-webkit-appearance:none;width:19px;height:19px;border:2.5px solid #D9B98A;border-radius:50%;background:#fff;vertical-align:-4px;margin-right:8px;cursor:pointer;position:relative;transition:.15s;flex:none}
+.vopt input:checked{border-color:var(--brand-d);background:var(--brand);box-shadow:0 1px 4px rgba(240,124,30,.4)}
+.vopt input:checked::after{content:'';position:absolute;inset:3.5px;background:#fff;border-radius:50%}
+body.dark .vopt input{border-color:#5A4A30;background:#262017}
+body.dark .vopt input:checked{border-color:#E07E14;background:#E07E14}
 .vopt b{font-size:16px}
 .vopt .d{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6}
 .vopt .pill{display:inline-block;font-size:11px;font-weight:800;color:#B4690E;background:#FFE9C8;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
@@ -442,6 +457,13 @@ body.dark .modebox .d{color:#A89878}
       <input type="radio" name="vsrc" value="pack" checked>
       <b>📦 音频包</b><span class="pill">推荐</span>
       <div class="d">内置真人语音，音质最好、响应最快。首次使用会预下载本局音频，之后走本机缓存。</div>
+      <div class="packbox" id="packRow">
+        <div class="d" style="margin-top:8px;font-weight:700;font-size:12px">🎙️ 用哪套语音包：</div>
+        <select id="packSel">
+          <option value="pack1">经典包（Edge TTS · 现有音色）</option>
+          <option value="pack2">DeepSeek 包（海星女声 · 新）</option>
+        </select>
+      </div>
     </label>
     <label class="vopt" data-v="tts">
       <input type="radio" name="vsrc" value="tts">
@@ -491,12 +513,8 @@ body.dark .modebox .d{color:#A89878}
   </div>
 
   <div class="secbox">
-    <div class="secttl"><span class="si">🎨</span>外观与语音包</div>
-    <div class="secd">换语音包立即生效；暗色跟随系统最省心</div>
-    <div class="setrow"><span class="sl">🎙️ 语音包</span><select id="packSel">
-      <option value="pack1">经典包（Edge TTS · 现有音色）</option>
-      <option value="pack2">DeepSeek 包（海星女声 · 新）</option>
-    </select></div>
+    <div class="secttl"><span class="si">🎨</span>外观</div>
+    <div class="secd">暗色跟随系统最省心</div>
     <div class="setrow"><span class="sl">🌙 暗黑模式</span><select id="darkSel">
       <option value="auto">跟随系统</option>
       <option value="light">始终浅色</option>
@@ -2187,6 +2205,7 @@ function syncSetupUI(){
     o.querySelector('input').checked = on;
   });
   $('#apiRow').classList.toggle('show', cur === 'api');
+  const pr = $('#packRow'); if(pr) pr.classList.toggle('show', cur === 'pack');
   renderApiProvUI();
   $('#apiBase').value = localStorage.getItem(LS.apiBase) || '';
   $('#apiKey').value = localStorage.getItem(LS.apiKey) || '';
@@ -2628,6 +2647,7 @@ document.querySelectorAll('.vopt').forEach(o => {
     o.classList.add('on');
     o.querySelector('input').checked = true;
     $('#apiRow').classList.toggle('show', o.dataset.v === 'api');
+    const pr2 = $('#packRow'); if(pr2) pr2.classList.toggle('show', o.dataset.v === 'pack');
   });
 });
 bind('#apiProv', 'change', () => {
