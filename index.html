@@ -797,9 +797,12 @@ let idbFailLogged = 0;
 let dlFailLogged = 0;
 
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function localDateStr(t){
+  return t.getFullYear() + '-' + pad2(t.getMonth()+1) + '-' + pad2(t.getDate());
+}
 function nowStr(){
   const t = new Date();
-  return t.getFullYear() + '-' + pad2(t.getMonth()+1) + '-' + pad2(t.getDate()) +
+  return localDateStr(t) +
     ' ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds()) +
     '.' + String(t.getMilliseconds()).padStart(3, '0');
 }
@@ -859,11 +862,11 @@ function logEnv(){
   }catch(e){}
 }
 
-function buildLogText(){
+function buildLogText(exportedAt){
   const lines = [];
   lines.push('===== 汉字拼音配对消消乐 · 运行日志 =====');
   lines.push('版本: ' + LOG_VER);
-  lines.push('导出时间: ' + new Date().toLocaleString());
+  lines.push('导出时间: ' + exportedAt.toLocaleString());
   lines.push('共 ' + logBuf.length + ' 条');
   lines.push('');
   logBuf.forEach(l => lines.push(l));
@@ -872,13 +875,14 @@ function buildLogText(){
 }
 /* ★ 日志导出统一强制走 txt 文件下载 */
 function exportLog(){
-  const txt = buildLogText();
+  const exportedAt = new Date();
+  const txt = buildLogText(exportedAt);
   logInfo('用户导出运行日志（txt）');
   try{
     const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'hzpy-log-' + new Date().toISOString().slice(0,10) + '.txt';
+    a.download = 'hzpy-log-' + localDateStr(exportedAt) + '.txt';
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2369,11 +2373,12 @@ function exportData(){
   sel.forEach(g => g.keys.forEach(k => want.add(k)));
   const data = {};
   want.forEach(k => { const v = localStorage.getItem(k); if(v != null) data[k] = v; });
-  const out = { app: 'hzpy', ver: 6, exported: new Date().toISOString(), groups: sel.map(g => g.id), data };
+  const exportedAt = new Date();
+  const out = { app: 'hzpy', ver: 6, exported: exportedAt.toISOString(), groups: sel.map(g => g.id), data };
   const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'hzpy-backup-' + new Date().toISOString().slice(0,10) + '.json';
+  a.download = 'hzpy-backup-' + localDateStr(exportedAt) + '.json';
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
